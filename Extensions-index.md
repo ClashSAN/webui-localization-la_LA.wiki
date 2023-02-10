@@ -6,8 +6,7 @@
 		"tab": "adds a tab",
 		"ads": "contains ads",
 		"installed": "an extension that is already installed",
-		"extras": "an extension that adds new functionality to extras tab",
-		"prompt_expansion": "an extension that uses pre-trained models to extend your prompt."
+		"extras": "an extension that adds new functionality to extras tab"
 	},
 	"extensions": [
 		{
