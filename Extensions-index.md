@@ -6,7 +6,6 @@
 		"tab": "adds a tab",
 		"ads": "contains ads",
 		"installed": "an extension that is already installed",
-		"extras": "an extension that adds new functionality to extras tab",
 		"training": "an extension that allows for new types of training"
 	},
 	"extensions": [
@@ -526,7 +525,7 @@
 			"url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui-pixelization.git",
 			"description": "Using pre-trained models, produce pixel art out of images in the extras tab.",
 			"added": "2023-01-23",
-			"tags": ["script", "extras"]
+			"tags": ["script"]
 		},
 		{
 			"name": "Instruct-pix2pix",
