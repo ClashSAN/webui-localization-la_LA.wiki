@@ -6,7 +6,8 @@
 		"tab": "adds a tab",
 		"ads": "contains ads",
 		"installed": "an extension that is already installed",
-		"extras": "an extension that adds new functionality to extras tab"
+		"extras": "an extension that adds new functionality to extras tab",
+                "expansion": "an extension that extends prompts with pretrained model"
 	},
 	"extensions": [
 		{
@@ -14,7 +15,7 @@
 			"url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui-aesthetic-gradients",
 			"description": "Create an embedding from one or few pictures and use it to apply their style to generated images.",
 			"added": "2022-11-01",
-			"tags": ["script"]
+			"tags": ["script", "expansion"]
 		},
 		{
 			"name": "Wildcards",
