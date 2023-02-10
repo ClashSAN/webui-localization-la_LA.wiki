@@ -7,6 +7,7 @@
 		"ads": "contains ads",
 		"installed": "an extension that is already installed",
 		"extras": "an extension that adds new functionality to extras tab"
+		"prompt expansion": "an extension that uses pre-trained models to extend your prompt."
 	},
 	"extensions": [
 		{
@@ -406,7 +407,7 @@
 			"url": "https://github.com/imrayya/stable-diffusion-webui-Prompt_Generator",
 			"description": "generate a prompt from a small base prompt using distilgpt2. Adds a tab with additional control of the model.",
 			"added": "2022-12-30",
-			"tags": ["script", "tab"]
+			"tags": ["script", "tab", "prompt expansion"]
 		},
 		{
 			"name": "quick-css",
@@ -490,7 +491,7 @@
 			"url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui-promptgen.git",
 			"description": "Use transformers models to generate prompts.",
 			"added": "2023-01-18",
-			"tags": ["script", "tab"]
+			"tags": ["script", "tab", "prompt expansion"]
 		},
 		{
 			"name": "Discord Rich Presence",
