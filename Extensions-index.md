@@ -12,7 +12,7 @@
 	"extensions": [
 		{
 			"name": "Aesthetic Gradients",
-			"url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui-aesthetic-gradients",
+			"url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui-aesthetic-gradients.git",
 			"description": "Create an embedding from one or few pictures and use it to apply their style to generated images.",
 			"added": "2022-11-01",
 			"tags": ["script", "expansion"]
