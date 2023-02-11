@@ -6,7 +6,8 @@
 		"tab": "adds a tab",
 		"ads": "contains ads",
 		"installed": "an extension that is already installed",
-		"training & merging": "new type of training, assists with training, and/or merging related.",
+		"training": "new type of training, assists with training, and/or merging related.",
+		"models": "conversion and merging related.",
 		"UI related": "an extension that enhances the display or user interface experience.",
 		"integrations": "plugins, apis, and other ML models that work/ align with user workflow."
 	},
@@ -16,7 +17,7 @@
 			"url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui-aesthetic-gradients.git",
 			"description": "Create an embedding from one or few pictures and use it to apply their style to generated images.",
 			"added": "2022-11-01",
-			"tags": ["script", "training & merging"]
+			"tags": ["script", "training"]
 		},
 		{
 			"name": "Wildcards",
@@ -37,7 +38,7 @@
 			"url": "https://github.com/d8ahazard/sd_dreambooth_extension.git",
 			"description": "Dreambooth training based on Shivam Shiaro's repo, optimized for lower-VRAM GPUs.",
 			"added": "2022-11-07",
-			"tags": ["script", "tab", "training & merging"]
+			"tags": ["script", "tab", "training"]
 		},
 		{
 			"name": "Smart Process",
@@ -100,7 +101,7 @@
 			"url": "https://github.com/toshiaki1729/stable-diffusion-webui-dataset-tag-editor.git",
 			"description": "Feature-rich UI tab that allows image viewing, search-filtering and editing.",
 			"added": "2022-11-01",
-			"tags": ["script", "tab", "training & merging"]
+			"tags": ["script", "tab", "training"]
 		},
 		{
 			"name": "auto-sd-paint-ext",
@@ -114,7 +115,7 @@
 			"url": "https://github.com/Maurdekye/training-picker.git",
 			"description": "Adds a tab to the webui that allows the user to automatically extract keyframes from video, and manually extract 512x512 crops of those frames for use in model training.",
 			"added": "2022-11-06",
-			"tags": ["script", "tab", "training & merging"]
+			"tags": ["script", "tab", "training"]
 		},
 		{
 			"name": "Unprompted",
@@ -156,7 +157,7 @@
 			"url": "https://github.com/CodeExplode/stable-diffusion-webui-embedding-editor.git",
 			"description": "Allows you to manually edit textual inversion embeddings using sliders.",
 			"added": "2022-11-06",
-			"tags": ["script", "tab", "training & merging"]
+			"tags": ["script", "tab", "models"]
 		},
 		{
 			"name": "Randomize",
@@ -170,7 +171,7 @@
 			"url": "https://github.com/tkalayci71/embedding-inspector.git",
 			"description": "Inspect any token(a word) or Textual-Inversion embeddings and find out which embeddings are similar. You can mix, modify, or create the embeddings in seconds.",
 			"added": "2022-12-06",
-			"tags": ["script", "tab", "training & merging"]
+			"tags": ["script", "tab", "models"]
 		},
 		{
 			"name": "Asymmetric Tiling",
@@ -247,14 +248,14 @@
 			"url": "https://github.com/7eu7d7/DreamArtist-sd-webui-extension.git",
 			"description": "Towards Controllable One-Shot Text-to-Image Generation via Contrastive Prompt-Tuning.",
 			"added": "2022-11-15",
-			"tags": ["script", "training & merging"]
+			"tags": ["script", "training"]
 		},
 		{
 			"name": "WD 1.4 Tagger",
 			"url": "https://github.com/toriato/stable-diffusion-webui-wd14-tagger.git",
 			"description": "Interrogates single or multiple image files using various alternative models, similar to deepdanbooru interrogate.",
 			"added": "2022-11-20",
-			"tags": ["script", "tab", "training & merging"]
+			"tags": ["script", "tab", "training"]
 		},
 		{
 			"name": "booru2prompt",
@@ -275,7 +276,7 @@
 			"url": "https://github.com/bbc-mc/sdweb-merge-board.git",
 			"description": "Multiple lane merge support(up to 10). Save and Load your merging combination as Recipes, which is simple text.",
 			"added": "2022-11-21",
-			"tags": ["script", "tab", "training & merging"]
+			"tags": ["script", "tab", "models"]
 		},
 		{
 			"name": "Depth Maps",
@@ -422,7 +423,7 @@
 			"url": "https://github.com/Gerschel/sd-web-ui-quickcss.git",
 			"description": "Extension for quickly selecting and applying custom.css files, for customizing look and placement of elements in ui.",
 			"added": "2022-12-30",
-			"tags": ["script", "tab"]
+			"tags": ["script", "tab", "UI related"]
 		},
 		{
 			"name": "Add image number to grid",
@@ -436,14 +437,14 @@
 			"url": "https://github.com/Akegarasu/sd-webui-model-converter.git",
 			"description": "Convert models to fp16/bf16 no-ema/ema-only safetensors. Convert/copy/delete any parts of model: unet, text encoder(clip), vae.",
 			"added": "2023-01-05",
-			"tags": ["script", "tab", "training & merging"]
+			"tags": ["script", "tab", "models"]
 		},
 		{
 			"name": "Kohya-ss Additional Networks",
 			"url": "https://github.com/kohya-ss/sd-webui-additional-networks.git",
 			"description": "Allows the Web UI to use networks (LoRA) trained by their scripts to generate images.",
 			"added": "2023-01-06",
-			"tags": ["script"]
+			"tags": ["script", "models"]
 		},
 		{
 			"name": "Ultimate SD Upscale",
@@ -471,7 +472,7 @@
 			"url": "https://github.com/aria1th/Hypernetwork-MonkeyPatch-Extension.git",
 			"description": "Extension that provides additional training features for hypernetwork training. Also supports using multiple hypernetworks for inference.",
 			"added": "2023-01-12",
-			"tags": ["script", "tab", "training & merging"]
+			"tags": ["script", "tab", "training"]
 		},
 		{
 			"name": "Multiple Hypernetworks",
@@ -485,7 +486,7 @@
 			"url": "https://github.com/bbc-mc/sdweb-merge-block-weighted-gui.git",
 			"description": "Merge models with separate rate for each 25 U-Net block (input, middle, output).",
 			"added": "2023-01-13",
-			"tags": ["script", "tab", "training & merging"]
+			"tags": ["script", "tab", "models"]
 		},
 		{
 			"name": "haku-img",
@@ -548,7 +549,7 @@
 			"url": "https://github.com/guaneec/custom-diffusion-webui.git",
 			"description": "Custom Diffusion is, in short, finetuning-lite with TI, instead of tuning the whole model. Similar speed and memory requirements to TI and supposedly gives better results in less steps.",
 			"added": "2023-01-28",
-			"tags": ["script", "tab", "training & merging"]
+			"tags": ["script", "tab", "training"]
 		},
 		{
 			"name": "Fusion",
@@ -590,7 +591,7 @@
 			"url": "https://github.com/klimaleksus/stable-diffusion-webui-embedding-merge.git",
 			"description": "Merging Textual Inversion embeddings at runtime from string literals.",
 			"added": "2023-02-09",
-			"tags": ["script", "tab", "training & merging"]
+			"tags": ["script", "tab"]
 		},
 		{
 			"name": "anti-burn",
