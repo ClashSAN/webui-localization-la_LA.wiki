@@ -16,7 +16,6 @@
         "science": "experimentation with stable diffusion.",
         "query": "extract info from images.",
         "online": "An extension requires wifi to use, often API related."
-
     },
     "extensions": [
         {
