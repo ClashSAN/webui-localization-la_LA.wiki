@@ -19,12 +19,40 @@ As extensions allow the user to install and run arbitrary code, this can be used
 # Info
 
 In the Extensions tab of webui, users can click the extension **name** from the index to go view the extension on github. \
-<sup>(The page should hopefully be more comprehensive than this page.)</sup> \
+<sup>(The page should be more comprehensive than this page.)</sup> \
 Sort by internal order to see related categories, and see tooltips for categories. 
 
 
 ![image](https://user-images.githubusercontent.com/98228077/222873817-24e4e77b-d503-48d7-9303-c71ce7fb9d5c.png)
 
+## Bilingual Localization
+https://github.com/journey-ad/sd-webui-bilingual-localization
+
+- Bilingual translation, no need to worry about how to find the original button.
+- Compatible with language pack extensions, no need to re-import.
+![Bilingual Localization](https://user-images.githubusercontent.com/16256221/221622328-a4e46b1c-f202-4a41-9a56-3df96c823f42.png)
+
+
+## Catppuccin themes
+https://github.com/catppuccin/stable-diffusion-webui
+
+Catppuccin is a community-driven pastel theme that aims to be the middle ground between low and high contrast themes. Adds set of themes which are in compliance with catppucin guidebook.
+![Catppuccin themes](https://raw.githubusercontent.com/catppuccin/Stable-Diffusion-Web-Ui/main/assets/res.webp)
+
+
+## Prompt Translator
+
+https://github.com/butaixianran/Stable-Diffusion-Webui-Prompt-Translator
+
+A integrated translator for translating prompts to English using DeepL or Baidu.
+
+
+## mine-diffusion
+https://github.com/fropych/mine-diffusion
+
+This extension converts images into blocks and creates schematics for easy importing into Minecraft using the Litematica mod.
+
+![](https://github.com/fropych/mine-diffusion/blob/master/README_images/demo.gif)
 
 ## anti-burn
 https://github.com/klimaleksus/stable-diffusion-webui-anti-burn
