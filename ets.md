@@ -1,6 +1,9 @@
 # test
 
-<img src="https://github.com/ClashSAN/bloated-gifs/blob/main/webui-00.00.01.951-00.02.41.150.mp4">
+
+https://user-images.githubusercontent.com/98228077/223031051-0e5d2f7a-9481-4320-a7fd-ab3bb248f346.mp4
+
+
 
 et 
 as
