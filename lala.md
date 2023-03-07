@@ -23,13 +23,14 @@ As extensions allow the user to install and run arbitrary code, this can be used
 Lora is a powerful tool, but it is sometimes difficult to use and can affect areas that you do not want it to affect. This script allows you to set the weights block-by-block. Using this script, you may be able to get the image you want.
 
 Used in conjunction with the XY plot, it is possible to examine the impact of each level of the hierarchy.
-xy_grid-0017-4285963917
 
 ![image](https://user-images.githubusercontent.com/98228077/223573538-d8fdb00d-6c49-47ec-af63-cea691f515d4.png)
 
-The setting values are as follows.
-NOT:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-ALL:1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+Included Presets:
+
+```
+NOT:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 
+ALL:1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 
 INS:1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 IND:1,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0
 INALL:1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0
@@ -37,6 +38,7 @@ MIDD:1,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0
 OUTD:1,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0
 OUTS:1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1
 OUTALL:1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1
+```
 
 ## Kitchen Theme
 https://github.com/canisminor1990/sd-web-ui-kitchen-theme
