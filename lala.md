@@ -1,717 +1,752 @@
-This is a feature showcase page for [Stable Diffusion web UI](https://github.com/AUTOMATIC1111/stable-diffusion-webui).
+# General Info
 
-All examples are non-cherrypicked unless specified otherwise.
+Extensions are a more convenient form of user scripts.
 
-# InstructPix2Pix
-[Website](https://www.timothybrooks.com/instruct-pix2pix). [Checkpoint](http://instruct-pix2pix.eecs.berkeley.edu/instruct-pix2pix-00-22000.ckpt). The checkpoint is fully supported in img2img tab. No additional actions are required. Previously an [extension](https://github.com/Klace/stable-diffusion-webui-instruct-pix2pix) by a contributor was required to generate pictures: it's no longer required, but should still work. Most of img2img implementation is by the same person.
+Extensions all exist in their own folder inside the extensions folder of webui. You can use git to install an extension like this:
 
-To reproduce results of the original repo, use denoising of 1.0, Euler a sampler, and edit the config in `configs/instruct-pix2pix.yaml` to say:
+    git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui-aesthetic-gradients extensions/aesthetic-gradients
 
-```
-    use_ema: true
-    load_ema: true
-```
+This installs an extension from https://github.com/AUTOMATIC1111/stable-diffusion-webui-aesthetic-gradients into the extensions/aesthetic-gradients directory.
 
-instead of:
+Alternatively you can just copy-paste a directory into extensions.
 
-```
-    use_ema: false
-```
+For developing extensions, see [Developing extensions](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Extensions/Developing-extensions).
 
-![firefox_Yj09cbmDZ1](https://user-images.githubusercontent.com/20920490/216767957-3c6bf787-5b79-45df-aa9e-ce86b1d9e40f.png)
+# Security
 
-# Extra networks
-A single button with a picture of a card on it. It unifies multiple extra ways to extend your generation into one UI. 
+As extensions allow the user to install and run arbitrary code, this can be used maliciously, and is disabled by default when running with options that allow remote users to connect to the server (`--share` or `--listen`) - you'll still have the UI, but trying to install anything will result in error. If you want to use those options and still be able to install extensions, use `--enable-insecure-extension-access` command line flag.
 
-Find it next to the big Generate button:
-![firefox_QOnhgmmSi5](https://user-images.githubusercontent.com/20920490/214776880-2fe558e1-6f63-432f-b0c6-675e1d1a0822.png)
+# Info
 
-Extra networks provides a set of cards, each corresponding to a file with a part of model you either train or obtain from somewhere. Clicking the card adds the model to prompt, where it will affect generation.
-
-| Extra network     | Directory     | File types                        | How to use in prompt     |
-|-------------------|---------------|-----------------------------------|--------------------------|
-| Textual Inversion | `embeddings`  | `*.pt`, images                    | embedding's filename     |
-| Lora              | `models/Lora` | `*.pt`                            | `<lora:filename:multiplier>` |
-| Hypernetworks     | `models/hypernetworks`     | `*.pt`, `*.ckpt`, `*.safetensors` | `<hypernet:filename:multiplier>`                         |
+Users can click the extension **name** from the index to go view the extension on github. <sup>(The page should hopefully be more comprehensive than this page.)</sup> \
+Sort by internal order to see related categories, and see tooltips for categories. 
 
 
-## Textual Inversion
-A method to fine tune weights for a token in CLIP, the language model used by Stable Diffusion, from summer 2021. [Author's site](https://textual-inversion.github.io/). Long explanation: [Textual Inversion](Textual-Inversion)
-
-## Lora
-A method to fine tune weights for CLIP and Unet, the language model and the actual image de-noiser used by Stable Diffusion, published in 2021. [Paper](https://arxiv.org/abs/2106.09685). A good way to train Lora is to use [kohya-ss](https://github.com/kohya-ss/sd-scripts).
-
-Support for Lora is built-in into the Web UI, but there is an [extension](https://github.com/kohya-ss/sd-webui-additional-networks) with original implementation by kohyaa-ss.
-
-Currently, Lora networks for Stable Diffusion 2.0+ models are not supported by Web UI.
-
-Lora is added to the prompt by putting the following text into any location: `<lora:filename:multiplier>`, where `filename` is the name of file with Lora on disk, excluding extension, and `multiplier` is a number, generally from 0 to 1, that lets you choose how strongly Lora will affect the output. Lora cannot be added to the negative prompt.
-
-The text for adding Lora to the prompt, `<lora:filename:multiplier>`, is only used to enable Lora, and is erased from prompt afterwards, so you can't do tricks with prompt editing like `[<lora:one:1.0>|<lora:two:1.0>]`. A batch with multiple different prompts will only use the Lora from the first prompt.
-
-## Hypernetworks
-A method to fine tune weights for CLIP and Unet, the language model and the actual image de-noiser used by Stable Diffusion, generously donated to the world by our friends at Novel AI in autumn 2022. Works in the same way as Lora except for sharing weights for some layers. Multiplier can be used to choose how strongly the hypernetwork will affect the output.
-
-Same rules for adding hypernetworks to the prompt apply as for Lora: `<hypernet:filename:multiplier>`.
-
-# Alt-Diffusion
-A model trained to accept inputs in different languages.
-[More info](https://arxiv.org/abs/2211.06679).
-[PR](https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/5238).
+![image](https://user-images.githubusercontent.com/98228077/222873817-24e4e77b-d503-48d7-9303-c71ce7fb9d5c.png)
 
 
-- [Download](https://huggingface.co/webui/AltDiffusion-m9/tree/main) the checkpoint from huggingface. Click the down arrow to download.
-- Put the file into `models/Stable-Diffusion`
+## anti-burn
+https://github.com/klimaleksus/stable-diffusion-webui-anti-burn
 
-<details><summary>Notes: (Click to expand:)</summary>
+Smoothing generated images by skipping a few very last steps and averaging together some images before them
 
-Mechanically, attention/emphasis mechanism is supported, but seems to have much less effect, probably due to how Alt-Diffusion is implemented. 
+## Embedding Merge
+https://github.com/klimaleksus/stable-diffusion-webui-embedding-merge
 
-Clip skip is not supported, the setting is ignored.
+Merging Textual Inversion embeddings at runtime from string literals.
 
-- It is recommended to run with `--xformers.` Adding additional memory-saving flags such as `--xformers --medvram` does not work.
+## Catppuccin themes
+https://github.com/catppuccin/stable-diffusion-webui
 
+Catppuccin is a community-driven pastel theme that aims to be the middle ground between low and high contrast themes. Adds set of themes which are in compliance with catppucin guidebook.
+
+## cafe-aesthetic
+https://github.com/p1atdev/stable-diffusion-webui-cafe-aesthetic
+
+Pre-trained model, determines if aesthetic/non-aesthetic, does 5 different style recognition modes, and Waifu confirmation. Also has a tab with Batch processing.
+
+## Fusion
+https://github.com/ljleb/prompt-fusion-extension
+
+Adds prompt-travel and shift-attention-like interpolations (see exts), but during/within the sampling steps. Always-on + works w/ existing prompt-editing syntax. Various interpolation modes. See their wiki for more info.
+
+## Custom Diffusion
+https://github.com/guaneec/custom-diffusion-webui
+
+Custom Diffusion is, in short, finetuning-lite with TI, instead of tuning the whole model. Similar speed and memory requirements to TI and supposedly gives better results in less steps.
+
+## Pixelization
+https://github.com/AUTOMATIC1111/stable-diffusion-webui-pixelization
+
+Using pre-trained models, produce pixel art out of images in the extras tab.
+			
+## Instruct-pix2pix
+https://github.com/Klace/stable-diffusion-webui-instruct-pix2pix
+
+Adds a tab for doing img2img editing with the instruct-pix2pix model.
+
+## System Info
+https://github.com/vladmandic/sd-extension-system-info
+
+Creates a top-level **System Info** tab in Automatic WebUI with 
+
+*Note*:
+- State & memory info are auto-updated every second if tab is visible  
+  (no updates are performed when tab is not visible)  
+- All other information is updated once upon WebUI load and  
+  can be force refreshed if required  
+
+![screenshot](https://raw.githubusercontent.com/vladmandic/sd-extension-system-info/main/system-info.jpg)
+
+## Steps Animation
+https://github.com/vladmandic/sd-extension-steps-animation
+
+Extension to create animation sequence from denoised intermediate steps  
+Registers a script in **txt2img** and **img2img** tabs
+
+Creating animation has minimum impact on overall performance as it does not require separate runs  
+except adding overhead of saving each intermediate step as image plus few seconds to actually create movie file  
+
+Supports **color** and **motion** interpolation to achieve animation of desired duration from any number of interim steps  
+Resulting movie fiels are typically very small (*~1MB being average*) due to optimized codec settings  
+
+![screenshot](https://raw.githubusercontent.com/vladmandic/sd-extension-steps-animation/main/steps-animation.jpg)
+
+### [Example](https://user-images.githubusercontent.com/57876960/212490617-f0444799-50e5-485e-bc5d-9c24a9146d38.mp4)
+
+
+## Aesthetic Scorer
+https://github.com/vladmandic/sd-extension-aesthetic-scorer
+
+Uses existing CLiP model with an additional small pretrained to calculate perceived aesthetic score of an image  
+
+Enable or disable via `Settings` -> `Aesthetic scorer`  
+
+This is an *"invisible"* extension, it runs in the background before any image save and  
+appends **`score`** as *PNG info section* and/or *EXIF comments* field
+
+### Notes
+
+- Configuration via **Settings** &rarr; **Aesthetic scorer**  
+  ![screenshot](https://raw.githubusercontent.com/vladmandic/sd-extension-aesthetic-scorer/main/aesthetic-scorer.jpg)
+- Extension obeys existing **Move VAE and CLiP to RAM** settings
+- Models will be auto-downloaded upon first usage (small)
+- Score values are `0..10`  
+- Supports both `CLiP-ViT-L/14` and `CLiP-ViT-B/16`
+- Cross-platform!
+
+
+## Discord Rich Presence
+https://github.com/kabachuha/discord-rpc-for-automatic1111-webui
+
+Provides connection to Discord RPC, showing a fancy table in the user profile.
+
+
+## Promptgen
+https://github.com/AUTOMATIC1111/stable-diffusion-webui-promptgen
+
+Use transformers models to generate prompts.
+
+
+## haku-img
+https://github.com/KohakuBlueleaf/a1111-sd-webui-haku-img
+
+Image utils extension. Allows blending, layering, hue and color adjustments, blurring and sketch effects, and basic pixelization.
+
+
+## Merge Block Weighted
+https://github.com/bbc-mc/sdweb-merge-block-weighted-gui
+
+Merge models with separate rate for each 25 U-Net block (input, middle, output).
+
+
+## Stable Horde Worker
+https://github.com/sdwebui-w-horde/sd-webui-stable-horde-worker
+
+An unofficial [Stable Horde](https://stablehorde.net/) worker bridge as a [Stable Diffusion WebUI](https://github.com/AUTOMATIC1111/stable-diffusion-webui) extension.
+
+### Features
+
+**This extension is still WORKING IN PROGRESS**, and is not ready for production use.
+
+- Get jobs from Stable Horde, generate images and submit generations
+- Configurable interval between every jobs
+- Enable and disable extension whenever
+- Detect current model and fetch corresponding jobs on the fly
+- Show generation images in the Stable Diffusion WebUI
+- Save generation images with png info text to local
+
+### Install
+
+- Run the following command in the root directory of your Stable Diffusion WebUI installation:
+
+  ```bash
+  git clone https://github.com/sdwebui-w-horde/sd-webui-stable-horde-worker.git extensions/stable-horde-worker
+  ```
+
+- Launch the Stable Diffusion WebUI, You would see the `Stable Horde Worker` tab page.
+
+  ![settings](./screenshots/settings.png)
+
+- Register an account on [Stable Horde](https://stablehorde.net/) and get your `API key` if you don't have one.
+
+  **Note**: the default anonymous key `00000000` is not working for a worker, you need to register an account and get your own key.
+
+- Setup your `API key` here.
+- Setup `Worker name` here with a proper name.
+- Make sure `Enable` is checked.
+- Click the `Apply settings` buttons.
+
+
+## Stable Horde
+
+### Stable Horde Client
+https://github.com/natanjunges/stable-diffusion-webui-stable-horde
+
+Generate pictures using other user's PC. You should be able to recieve images from the stable horde with anonymous `0000000000` api key, however it is recommended to get your own - https://stablehorde.net/register
+
+Note: Retrieving Images may take 2 minutes or more, especially if you have no kudos.
+
+
+## Multiple hypernetworks 
+https://github.com/antis0007/sd-webui-multiple-hypernetworks
+
+Extension that allows the use of multiple hypernetworks at once
+
+![image](https://user-images.githubusercontent.com/32306715/212293588-a8b4d1e9-4099-4a2e-a61a-f549a70f6096.png) 
+
+
+## Hypernetwork-Monkeypatch-Extension
+https://github.com/aria1th/Hypernetwork-MonkeyPatch-Extension
+
+Extension that provides additional training features for hypernetwork training, and supports multiple hypernetworks.
+
+![image](https://user-images.githubusercontent.com/35677394/212069329-7f3d427f-efad-4424-8dca-4bec010ea429.png)
+
+
+## Ultimate SD Upscaler
+https://github.com/Coyote-A/ultimate-upscale-for-automatic1111
+
+More advanced options for SD Upscale, less artifacts than original using higher denoise ratio (0.3-0.5).
+
+
+## Model Converter
+https://github.com/Akegarasu/sd-webui-model-converter
+
+Model convert extension, supports convert fp16/bf16 no-ema/ema-only safetensors.
+
+## Kohya-ss Additional Networks
+https://github.com/kohya-ss/sd-webui-additional-networks
+
+Allows the Web UI to use networks (LoRA) trained by their scripts to generate images.
+
+
+## Add image number to grid
+https://github.com/AlUlkesh/sd_grid_add_image_number
+
+Add the image's number to its picture in the grid.
+
+
+## quick-css
+https://github.com/Gerschel/sd-web-ui-quickcss
+
+Extension for quickly selecting and applying custom.css files, for customizing look and placement of elements in ui.
+
+![image](https://user-images.githubusercontent.com/98228077/210076676-5f6a8e72-5352-4860-8f3d-468ab8e31355.png)![image](https://user-images.githubusercontent.com/98228077/210076407-1c904a6c-6913-4954-8f20-36100df99fba.png)
+
+
+## Prompt Generator
+https://github.com/imrayya/stable-diffusion-webui-Prompt_Generator
+
+Adds a tab to the webui that allows the user to generate a prompt from a small base prompt. Based on [FredZhang7/distilgpt2-stable-diffusion-v2](https://huggingface.co/FredZhang7/distilgpt2-stable-diffusion-v2).
+
+![image](https://user-images.githubusercontent.com/98228077/210076951-36f5d90c-b8c4-4b12-b909-582193deeec1.png)
+
+
+## model-keyword
+https://github.com/mix1009/model-keyword
+
+Inserts matching keyword(s) to the prompt automatically. Update extension to get the latest model+keyword mappings.
+
+![image](https://user-images.githubusercontent.com/98228077/209717531-e0ae74ab-b753-4ad1-99b2-e1eda3de5433.png)
+
+
+## sd-model-preview
+https://github.com/Vetchems/sd-model-preview
+
+Allows you to create a txt file and jpg/png's with the same name as your model and have this info easily displayed for later reference in webui.
+
+![image](https://user-images.githubusercontent.com/98228077/209715309-3c523945-5345-4e3d-b1a3-14f923e1bb40.png)
+
+
+## Enhanced-img2img
+https://github.com/OedoSoldier/enhanced-img2img
+
+An extension with support for batched and better inpainting. See [readme](https://github.com/OedoSoldier/enhanced-img2img#usage) for more details.
+
+![image](https://user-images.githubusercontent.com/98228077/217990537-e8bdbc74-7210-4864-8140-a076a342c695.png)
+
+
+## openOutpaint extension
+https://github.com/zero01101/openOutpaint-webUI-extension
+
+A tab with the full openOutpaint UI. Run with the --api flag.
+
+![image](https://user-images.githubusercontent.com/98228077/209453250-8bd2d766-56b5-4887-97bc-cb0e22f98dde.png)
+
+
+## Save Intermediate Images
+https://github.com/AlUlkesh/sd_save_intermediate_images
+
+Implements saving intermediate images, with more advanced features.
+
+![noisy](https://user-images.githubusercontent.com/98228077/211706803-f747691d-cca8-4692-90ef-f6a2859ed5cb.jpg)
+![not](https://user-images.githubusercontent.com/98228077/211706801-fc593dbf-67c4-4983-8a80-c88355ffeba2.jpg)
+
+![image](https://user-images.githubusercontent.com/98228077/217990312-15b4eda2-858a-44b7-91a3-b34af7c487b6.png)
+
+
+## Riffusion
+https://github.com/enlyth/sd-webui-riffusion
+
+Use Riffusion model to produce music in gradio. To replicate [original](https://www.riffusion.com/about) interpolation technique, input the [prompt travel extension](https://github.com/Kahsolt/stable-diffusion-webui-prompt-travel) output frames into the riffusion tab.
+
+![image](https://user-images.githubusercontent.com/98228077/209539460-f5c23891-b5e6-46c7-b1a5-b7440a3f031b.png)![image](https://user-images.githubusercontent.com/98228077/209539472-031e623e-f7a2-4da9-9711-8bf73d0cfe6e.png)
+
+
+## DH Patch
+https://github.com/d8ahazard/sd_auto_fix
+
+Random patches by D8ahazard. Auto-load config YAML files for v2, 2.1 models; patch latent-diffusion to fix attention on 2.1 models (black boxes without no-half), whatever else I come up with.
+
+
+## Preset Utilities
+https://github.com/Gerschel/sd_web_ui_preset_utils
+
+Preset tool for UI. Supports presets for some custom scripts.
+
+![image](https://user-images.githubusercontent.com/98228077/209540881-2a870282-edb6-4c94-869b-5493cdced01f.png)
+
+
+## Config-Presets
+https://github.com/Zyin055/Config-Presets
+
+Adds a configurable dropdown to allow you to change UI preset settings in the txt2img and img2img tabs.
+
+![image](https://user-images.githubusercontent.com/98228077/208332322-24339554-0274-4add-88a7-d33bba1e3823.png)
+
+
+## Diffusion Defender
+https://github.com/WildBanjos/DiffusionDefender
+
+Prompt blacklist, find and replace, for semi-private and public instances.
+
+
+## NSFW checker
+https://github.com/AUTOMATIC1111/stable-diffusion-webui-nsfw-censor
+
+Replaces NSFW images with black.
+
+
+## Infinity Grid Generator
+https://github.com/mcmonkeyprojects/sd-infinity-grid-generator-script
+
+Build a yaml file with your chosen parameters, and generate infinite-dimensional grids. Built-in ability to add description text to fields. See readme for usage details.
+
+![image](https://user-images.githubusercontent.com/98228077/208332269-88983668-ea7e-45a8-a6d5-cd7a9cb64b3a.png)
+
+
+## embedding-inspector
+https://github.com/tkalayci71/embedding-inspector
+
+Inspect any token(a word) or Textual-Inversion embeddings and find out which embeddings are similar. You can mix, modify, or create the embeddings in seconds. Much more intriguing options have since been released, see [here.](https://github.com/tkalayci71/embedding-inspector#whats-new)
+
+![image](https://user-images.githubusercontent.com/98228077/209546038-3f4206bf-2c43-4d58-bf83-6318ade393f4.png)
+
+
+## Prompt Gallery
+https://github.com/dr413677671/PromptGallery-stable-diffusion-webui
+
+Build a yaml file filled with prompts of your character, hit generate, and quickly preview them by their word attributes and modifiers.
+
+![image](https://user-images.githubusercontent.com/98228077/208332199-7652146c-2428-4f44-9011-66e81bc87426.png)
+
+
+## DAAM
+https://github.com/toriato/stable-diffusion-webui-daam
+
+DAAM stands for Diffusion Attentive Attribution Maps. Enter the attention text (must be a string contained in the prompt) and run. An overlapping image with a heatmap for each attention will be generated along with the original image.
+
+![image](https://user-images.githubusercontent.com/98228077/208332173-ffb92131-bd02-4a07-9531-136822d06c86.png)
+
+
+## Visualize Cross-Attention
+https://github.com/benkyoujouzu/stable-diffusion-webui-visualize-cross-attention-extension
+
+![image](https://user-images.githubusercontent.com/98228077/208332131-6acdae9a-2b25-4e71-8ab0-6e375c7c0419.png)
+
+Generates highlighted sectors of a submitted input image, based on input prompts. Use with tokenizer extension. See the readme for more info.
+
+
+## ABG_extension
+https://github.com/KutsuyaYuki/ABG_extension
+
+Automatically remove backgrounds. Uses an onnx model fine-tuned for anime images. Runs on GPU.
+
+| ![test](https://user-images.githubusercontent.com/98228077/209423352-e8ea64e7-8522-4c2c-9350-c7cd50c35c7c.png) |  ![00035-4190733039-cow](https://user-images.githubusercontent.com/98228077/209423400-720ddde9-258a-4e68-8a93-73b67dad714e.png) | ![00021-1317075604-samdoesarts portrait](https://user-images.githubusercontent.com/98228077/209423428-da7c68db-e7d1-45a1-b931-817de9233a67.png) | ![00025-2023077221-](https://user-images.githubusercontent.com/98228077/209423446-79e676ae-460e-4282-a591-b8b986bfd869.png) |
+| :---: | :---: | :---: | :---: |
+| ![img_-0002-3313071906-bust shot of person](https://user-images.githubusercontent.com/98228077/209423467-789c17ad-d7ed-41a9-a039-802cfcae324a.png) | ![img_-0022-4190733039-cow](https://user-images.githubusercontent.com/98228077/209423493-dcee7860-a09e-41e0-9397-715f52bdcaab.png) | ![img_-0008-1317075604-samdoesarts portrait](https://user-images.githubusercontent.com/98228077/209423521-736f33ca-aafb-4f8b-b067-14916ec6955f.png) | ![img_-0012-2023077221-](https://user-images.githubusercontent.com/98228077/209423546-31b2305a-3159-443f-8a98-4da22c29c415.png) |
+
+
+## depthmap2mask
+https://github.com/Extraltodeus/depthmap2mask
+
+Create masks for img2img based on a depth estimation made by MiDaS.
+
+![image](https://user-images.githubusercontent.com/15731540/204050868-eca8db02-2193-4115-a5b8-e8f5c796e035.png)![image](https://user-images.githubusercontent.com/15731540/204050888-41b00335-50b4-4328-8cfd-8fc5e9cec78b.png)![image](https://user-images.githubusercontent.com/15731540/204050899-8757b774-f2da-4c15-bfa7-90d8270e8287.png)
+
+
+## multi-subject-render
+https://github.com/Extraltodeus/multi-subject-render
+
+It is a depth aware extension that can help to create multiple complex subjects on a single image. It generates a background, then multiple foreground subjects, cuts their backgrounds after a depth analysis, paste them onto the background and finally does an img2img for a clean finish.
+
+![image](https://user-images.githubusercontent.com/98228077/208331952-019dfd64-182d-4695-bdb0-4367c81e4c43.png)
+
+
+## Depth Maps
+https://github.com/thygate/stable-diffusion-webui-depthmap-script
+
+Creates depthmaps from the generated images. The result can be viewed on 3D or holographic devices like VR headsets or lookingglass display, used in Render or Game- Engines on a plane with a displacement modifier, and maybe even 3D printed.
+
+![image](https://user-images.githubusercontent.com/98228077/208331747-9acba3f0-3039-485e-96ab-f0cf5619ec3b.png)
+
+
+## Merge Board
+https://github.com/bbc-mc/sdweb-merge-board
+
+Multiple lane merge support(up to 10). Save and Load your merging combination as Recipes, which is simple text.
+
+![image](https://user-images.githubusercontent.com/98228077/208331651-09a0d70e-1906-4f80-8bc1-faf3c0ca8fad.png)
+
+also see:\
+https://github.com/Maurdekye/model-kitchen
+
+
+## gelbooru-prompt
+https://github.com/antis0007/sd-webui-gelbooru-prompt
+
+Fetch tags using your image's hash.
+
+
+## booru2prompt
+https://github.com/Malisius/booru2prompt
+
+This SD extension allows you to turn posts from various image boorus into stable diffusion prompts. It does so by pulling a list of tags down from their API. You can copy-paste in a link to the post you want yourself, or use the built-in search feature to do it all without leaving SD.
+
+![image](https://user-images.githubusercontent.com/98228077/208331612-dad61ef7-33dd-4008-9cc7-06b0b0a7cb6d.png)
+
+also see:\
+https://github.com/stysmmaker/stable-diffusion-webui-booru-prompt
+
+
+## WD 1.4 Tagger
+https://github.com/toriato/stable-diffusion-webui-wd14-tagger
+
+Uses a trained model file, produces WD 1.4 Tags. Model link - https://mega.nz/file/ptA2jSSB#G4INKHQG2x2pGAVQBn-yd_U5dMgevGF8YYM9CR_R1SY
+
+![image](https://user-images.githubusercontent.com/98228077/208331569-2cf82c5c-f4c3-4181-84bd-2bdced0c2cff.png)
+
+
+## DreamArtist
+https://github.com/7eu7d7/DreamArtist-sd-webui-extension
+
+Towards Controllable One-Shot Text-to-Image Generation via Contrastive Prompt-Tuning.
+
+![image](https://user-images.githubusercontent.com/98228077/208331536-069783ae-32f7-4897-8c1b-94e0ae14f9cd.png)
+
+
+## Auto TLS-HTTPS
+https://github.com/papuSpartan/stable-diffusion-webui-auto-tls-https
+
+Allows you to easily, or even completely automatically start using HTTPS.
+
+
+## Randomize
+~~https://github.com/stysmmaker/stable-diffusion-webui-randomize~~
+fork: https://github.com/innightwolfsleep/stable-diffusion-webui-randomize
+
+Allows for random parameters during txt2img generation. This script is processed for all generations, regardless of the script selected, meaning this script will function with others as well, such as AUTOMATIC1111/stable-diffusion-webui-wildcards.
+
+
+## conditioning-highres-fix
+https://github.com/klimaleksus/stable-diffusion-webui-conditioning-highres-fix
+
+This is Extension for rewriting Inpainting conditioning mask strength value relative to Denoising strength at runtime. This is useful for Inpainting models such as sd-v1-5-inpainting.ckpt
+
+![image](https://user-images.githubusercontent.com/98228077/208331374-5a271cf3-cfac-449b-9e09-c63ddc9ca03a.png)
+
+
+## Detection Detailer
+https://github.com/dustysys/ddetailer
+
+An object detection and auto-mask extension for Stable Diffusion web UI.
+
+<img src="https://github.com/dustysys/ddetailer/raw/master/misc/ddetailer_example_3.gif"/>
+
+
+## Sonar
+https://github.com/Kahsolt/stable-diffusion-webui-sonar
+
+Improve the generated image quality, searches for similar (yet even better!) images in the neighborhood of some known image, focuses on single prompt optimization rather than traveling between multiple prompts.
+
+![image](https://user-images.githubusercontent.com/98228077/209545702-c796a3f8-4d8c-4e2b-9b2e-920008ec2f32.png)![image](https://user-images.githubusercontent.com/98228077/209545756-31c94fec-d783-447f-8aac-4a5bba43ea15.png)
+
+
+## prompt travel
+https://github.com/Kahsolt/stable-diffusion-webui-prompt-travel
+
+Extension script for AUTOMATIC1111/stable-diffusion-webui to travel between prompts in latent space.
+
+<details><summary>Example: (Click to expand:)</summary>
+<img src="https://github.com/ClashSAN/bloated-gifs/blob/main/prompt_travel.gif" width="512" height="512" />
 </details>
 
-# Stable Diffusion 2.0
 
-1. Download your checkpoint file from huggingface. Click the down arrow to download.
-2. Put the file into `models/Stable-Diffusion`
+## shift-attention
+https://github.com/yownas/shift-attention
 
-- 768 (2.0) - ([model](https://huggingface.co/stabilityai/stable-diffusion-2/blob/main/768-v-ema.ckpt), [yaml](https://raw.githubusercontent.com/Stability-AI/stablediffusion/main/configs/stable-diffusion/v2-inference-v.yaml)) 
-- 768 (2.1) - ([model+yaml](https://huggingface.co/webui/stable-diffusion-2-1/tree/main)) - `.safetensors`
-- 512 (2.0) - ([model](https://huggingface.co/stabilityai/stable-diffusion-2-base/blob/main/512-base-ema.ckpt), [yaml](https://raw.githubusercontent.com/Stability-AI/stablediffusion/main/configs/stable-diffusion/v2-inference.yaml))
+Generate a sequence of images shifting attention in the prompt. This script enables you to give a range to the weight of tokens in a prompt and then generate a sequence of images stepping from the first one to the second.
 
-<details><summary>Notes: (Click to expand:)</summary>
+https://user-images.githubusercontent.com/13150150/193368939-c0a57440-1955-417c-898a-ccd102e207a5.mp4
 
-If 2.0 or 2.1 is generating black images, enable full precision with `--no-half` or try using the `--xformers` optimization.
 
-_**Note:**_ SD 2.0 and 2.1 are more sensitive to FP16 numerical instability (as noted by themselves [here](https://github.com/Stability-AI/stablediffusion/commit/c12d960d1ee4f9134c2516862ef991ec52d3f59e)) due to their new cross attention module.
+## seed travel
+https://github.com/yownas/seed_travel
 
-On fp16: [comment](https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues/5503#issuecomment-1341495770) to enable, in webui-user.bat:
+Small script for AUTOMATIC1111/stable-diffusion-webui to create images that exists between seeds.
 
-    @echo off
-
-    set PYTHON=
-    set GIT=
-    set VENV_DIR=
-    set COMMANDLINE_ARGS=your command line options
-    set STABLE_DIFFUSION_COMMIT_HASH="c12d960d1ee4f9134c2516862ef991ec52d3f59e"
-    set ATTN_PRECISION=fp16
-
-    call webui.bat
-
+<details><summary>Example: (Click to expand:)</summary>
+<img src="https://github.com/ClashSAN/bloated-gifs/blob/main/seedtravel.gif" width="512" height="512" />
 </details>
 
-## Depth Guided Model
-The depth-guided model will only work in img2img tab. 
-[More info](https://github.com/Stability-AI/stablediffusion#depth-conditional-stable-diffusion). [PR](https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/5542).
 
-- 512 depth (2.0) - ([model+yaml](https://huggingface.co/webui/stable-diffusion-2-depth/tree/main)) - `.safetensors`
-- 512 depth (2.0) - ([model](https://huggingface.co/stabilityai/stable-diffusion-2-depth/tree/main), [yaml](https://raw.githubusercontent.com/Stability-AI/stablediffusion/main/configs/stable-diffusion/v2-midas-inference.yaml))
+## Embeddings editor
+https://github.com/CodeExplode/stable-diffusion-webui-embedding-editor
 
-## Inpainting Model SD2
-Model specifically designed for inpainting trained on SD 2.0 512 base.
+Allows you to manually edit textual inversion embeddings using sliders.
 
-- 512 inpainting (2.0) - ([model+yaml](https://huggingface.co/webui/stable-diffusion-2-inpainting/tree/main)) - `.safetensors`
+![image](https://user-images.githubusercontent.com/98228077/208331138-cdfe8f43-78f7-499e-b746-c42355ee8d6d.png)
 
-`inpainting_mask_weight` or inpainting conditioning mask strength works on this too.
 
-# Outpainting
+## Latent Mirroring
+https://github.com/dfaker/SD-latent-mirroring
 
-Outpainting extends the original image and inpaints the created empty space.
+Applies mirroring and flips to the latent images to produce anything from subtle balanced compositions to perfect reflections
 
-Example:
+![image](https://user-images.githubusercontent.com/98228077/208331098-3b7fefce-6d38-486d-9543-258f5b2b0fd6.png)
 
-| Original                     | Outpainting                   | Outpainting again            |
-|------------------------------|------------------------------|------------------------------|
-| ![](images/outpainting-1.png) | ![](images/outpainting-2.png) | ![](images/outpainting-3.png) |
 
-Original image by Anonymous user from 4chan. Thank you, Anonymous user.
+## StylePile
+https://github.com/some9000/StylePile
+			
+An easy way to mix and match elements to prompts that affect the style of the result.
 
-You can find the feature in the img2img tab at the bottom, under Script -> Poor man's outpainting.
+![image](https://user-images.githubusercontent.com/98228077/208331056-2956d050-a7a4-4b6f-b064-72f6a7d7ee0d.png)
 
-Outpainting, unlike normal image generation, seems to profit very much from large step count. A recipe for a good outpainting
-is a good prompt that matches the picture, sliders for denoising and CFG scale set to max, and step count of 50 to 100 with
-Euler ancestral or DPM2 ancestral samplers.
 
-| 81 steps, Euler A                   | 30 steps, Euler A                     | 10 steps, Euler A                    | 80 steps, Euler A                   |
-|-------------------------------------|---------------------------------------|--------------------------------------|-------------------------------------|
-| ![](images/inpainting-81-euler-a.png) | ![](images/inpainting-30-euler-a.png) | ![](images/inpainting-10-euler-a.png) | ![](images/inpainting-80-dpm2-a.png) |
+## Push to 🤗 Hugging Face
 
-# Inpainting
-In img2img tab, draw a mask over a part of the image, and that part will be in-painted.
+https://github.com/camenduru/stable-diffusion-webui-huggingface
 
-![](images/inpainting.png)
+![Push Folder to Hugging Face](https://user-images.githubusercontent.com/54370274/206897701-9e86ce7c-af06-4d95-b9ea-385276c99d3a.jpg)
 
-Options for inpainting:
-- draw a mask yourself in the web editor
-- erase a part of the picture in an external editor and upload a transparent picture. Any even slightly transparent areas will become part of the mask. Be aware that [some editors](https://docs.krita.org/en/reference_manual/layers_and_masks/split_alpha.html#how-to-save-a-png-texture-and-keep-color-values-in-fully-transparent-areas) save completely transparent areas as black by default.
-- change mode (to the bottom right of the picture) to "Upload mask" and choose a separate black and white image for the mask (white=inpaint).
+To install it, clone the repo into the `extensions` directory and restart the web ui:
 
-## Inpainting model
-RunwayML has trained an additional model specifically designed for inpainting. This model accepts additional inputs - the initial image without noise plus the mask - and seems to be much better at the job.
+`git clone https://github.com/camenduru/stable-diffusion-webui-huggingface`
 
-Download and extra info for the model is here: https://github.com/runwayml/stable-diffusion#inpainting-with-stable-diffusion
+`pip install huggingface-hub`
 
-To use the model, you must rename the checkpoint so that its filename ends in `inpainting.ckpt`, for example, `1.5-inpainting.ckpt`.
 
-After that just select the checkpoint as you'd usually select any checkpoint and you're good to go.
+## Tokenizer
+https://github.com/AUTOMATIC1111/stable-diffusion-webui-tokenizer
 
-## Masked content
-The masked content field determines content is placed to put into the masked regions before they are inpainted. This does not represent final output, it's only a look at what's going on mid-process.
+Adds a tab that lets you preview how CLIP model would tokenize your text.
 
-| mask                                            | fill                                            | original                                            | latent noise                                            | latent nothing                                            |
-|-------------------------------------------------|-------------------------------------------------|-----------------------------------------------------|---------------------------------------------------------|-----------------------------------------------------------|
-| ![](images/inpainting-initial-content-mask.png) | ![](images/inpainting-initial-content-fill.png) | ![](images/inpainting-initial-content-original.png) | ![](images/inpainting-initial-content-latent-noise.png) | ![](images/inpainting-initial-content-latent-nothing.png) |
+![about](https://user-images.githubusercontent.com/20920490/200113798-50b55f5a-45db-4b6f-93c0-ae6be75e5788.png)
 
-## Inpaint area
-Normally, inpainting resizes the image to the target resolution specified in the UI. With `Inpaint area: Only masked`
-enabled, only the masked region is resized, and after processing it is pasted back to the original picture.
-This allows you to work with large pictures and render the inpainted object at a much larger resolution.
 
+## novelai-2-local-prompt
+https://github.com/animerl/novelai-2-local-prompt
 
-| Input                               | Inpaint area: Whole picture                   | Inpaint area: Only masked       |
-|-------------------------------------|----------------------------------|-----------------------------------|
-| ![](images/inpaint-whole-mask.png)  | ![](images/inpaint-whole-no.png) | ![](images/inpaint-whole-yes.png) |
+Add a button to convert the prompts used in NovelAI for use in the WebUI. In addition, add a button that allows you to recall a previously used prompt.
 
+![pic](https://user-images.githubusercontent.com/113022648/197382468-65f4a96d-48af-4890-8fcf-0ec7c3b9ec3a.png)
 
-## Masking mode
-There are two options for masked mode:
-- Inpaint masked - the region under the mask is inpainted
-- Inpaint not masked - under the mask is unchanged, everything else is inpainted
 
-## Alpha mask
+## Booru tag autocompletion
+https://github.com/DominikDoom/a1111-sd-webui-tagcomplete
 
-| Input                        | Output                        |
-|------------------------------|-------------------------------|
-| ![](images/inpaint-mask.png) | ![](images/inpaint-mask2.png) |
+Displays autocompletion hints for tags from "image booru" boards such as Danbooru. Uses local tag CSV files and includes a config for customization.
 
-## Color Sketch
-Basic coloring tool for the img2img tab. Chromium-based browsers support a dropper tool.
-![color-sketch_NewUI](https://user-images.githubusercontent.com/98228077/214700734-2260f6f0-0fdf-46db-a2c6-71e5ec60e43b.png)
-(this is on firefox)
+![image](https://user-images.githubusercontent.com/20920490/200016417-9451efdb-5d0d-4131-bd9e-39a687be8dd7.png)
 
-# Prompt matrix
-Separate multiple prompts using the `|` character, and the system will produce an image for every combination of them.
-For example, if you use `a busy city street in a modern city|illustration|cinematic lighting` prompt, there are four combinations possible (first part of the prompt is always kept):
 
-- `a busy city street in a modern city`
-- `a busy city street in a modern city, illustration`
-- `a busy city street in a modern city, cinematic lighting`
-- `a busy city street in a modern city, illustration, cinematic lighting`
+## Unprompted
+https://github.com/ThereforeGames/unprompted
+ 
+Supercharge your prompt workflow with this powerful scripting language!
 
-Four images will be produced, in this order, all with the same seed and each with a corresponding prompt:
-![](images/prompt-matrix.png)
+![unprompted_header](https://user-images.githubusercontent.com/95403634/199041569-7c6c5748-e7dc-4068-943f-c2d92745dbb5.png)
 
-Another example, this time with 5 prompts and 16 variations:
-![](images/prompt_matrix.jpg)
+**Unprompted** is a highly modular extension for [AUTOMATIC1111's Stable Diffusion Web UI](https://github.com/AUTOMATIC1111/stable-diffusion-webui) that allows you to include various shortcodes in your prompts. You can pull text from files, set up your own variables, process text through conditional functions, and so much more - it's like wildcards on steroids.
 
-You can find the feature at the bottom, under Script -> Prompt matrix.
+While the intended usecase is Stable Diffusion, **this engine is also flexible enough to serve as an all-purpose text generator.**
 
-# Stable Diffusion upscale
-Upscale image using RealESRGAN/ESRGAN and then go through tiles of the result, improving them with img2img.
-It also has an option to let you do the upscaling part yourself in an external program, and just go through tiles with img2img.
 
-Original idea by: https://github.com/jquesnelle/txt2imghd. This is an independent implementation.
+## training-picker
+https://github.com/Maurdekye/training-picker
 
-To use this feature, select `SD upscale from the scripts dropdown selection` (img2img tab).
+Adds a tab to the webui that allows the user to automatically extract keyframes from video, and manually extract 512x512 crops of those frames for use in model training.
 
-![chrome_dl8hcMPYcx](https://user-images.githubusercontent.com/39339941/193300082-be3b8864-3c28-44b7-bb75-f893f92269b6.png)
+![image](https://user-images.githubusercontent.com/2313721/199614791-1f573573-a2e2-4358-836d-5655825077e1.png)
 
-The input image will be upscaled to twice the original
-width and height, and UI's width and height sliders specify the size of individual tiles. Because of overlap,
-the size of the tile can be very important: 512x512 image needs nine 512x512 tiles (because of overlap), but only
-four 640x640 tiles.
+**Installation**
 
-Recommended parameters for upscaling:
- - Sampling method: Euler a
- - Denoising strength: 0.2, can go up to 0.4 if you feel adventurous
+- Install [AUTOMATIC1111's Stable Diffusion Webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui)
+- Install [ffmpeg](https://ffmpeg.org/) for your operating system
+- Clone this repository into the extensions folder inside the webui
+- Drop videos you want to extract cropped frames from into the training-picker/videos folder
 
-| Original                                  | RealESRGAN                                  | Topaz Gigapixel                                         | SD upscale                                  |
-|-------------------------------------------|---------------------------------------------|---------------------------------------------------------|---------------------------------------------|
-| ![](images/sd-upscale-robot-original.png) | ![](images/sd-upscale-robot-realesrgan.png) | ![](images/sd-upscale-robot-esrgan-topaz-gigapixel.png) | ![](images/sd-upscale-robot-sd-upscale.png) |
-| ![](images/sd-upscale-castle-original.png) | ![](images/sd-upscale-castle-realesrgan.png) | ![](images/sd-upscale-castle-esrgan-topaz-gigapixel.png) | ![](images/sd-upscale-castle-sd-upscale.png) |
-| ![](images/sd-upscale-city-original.png)  | ![](images/sd-upscale-city-realesrgan.png)  | ![](images/sd-upscale-city-esrgan-topaz-gigapixel.png)  | ![](images/sd-upscale-city-sd-upscale.png)  |
 
-# Infinite prompt length
-Typing past standard 75 tokens that Stable Diffusion usually accepts increases prompt size limit from 75 to 150. Typing past that increases prompt size further. This is done by breaking the prompt into chunks of 75 tokens, processing each independently using CLIP's Transformers neural network, and then concatenating the result before feeding into the next component of stable diffusion, the Unet.
+## auto-sd-paint-ext
 
-For example, a prompt with 120 tokens would be separated into two chunks: first with 75 tokens, second with 45. Both would be padded to 75 tokens and extended with start/end tokens to 77. After passing those two chunks though CLIP, we'll have two tensors with shape of `(1, 77, 768)`. Concatenating those results in `(1, 154, 768)` tensor that is then passed to Unet without issue.
+https://github.com/Interpause/auto-sd-paint-ext
 
-## BREAK keyword
-Adding a `BREAK` keyword (must be uppercase) fills the current chunks with padding characters. Adding more text after `BREAK` text will start a new chunk.
+>Extension for AUTOMATIC1111's webUI with Krita Plugin (other drawing studios soon?)
 
-# Attention/emphasis
-Using `()` in the prompt increases the model's attention to enclosed words, and `[]` decreases it. You can combine multiple modifiers:
+![image](https://user-images.githubusercontent.com/98228077/217986983-d23a334d-50bc-4bb1-ac8b-60f99a3b07b9.png)
 
-![](images/attention-3.jpg)
 
-Cheat sheet:
+- Optimized workflow (txt2img, img2img, inpaint, upscale) & UI design.
+- Only drawing studio plugin that exposes the Script API.
 
- - `a (word)` - increase attention to `word` by a factor of 1.1
- - `a ((word))` - increase attention to `word` by a factor of 1.21 (= 1.1 * 1.1)
- - `a [word]` - decrease attention to `word` by a factor of 1.1
- - `a (word:1.5)` - increase attention to `word` by a factor of 1.5
- - `a (word:0.25)` - decrease attention to `word` by a factor of 4 (= 1 / 0.25)
- - `a \(word\)` - use literal `()` characters in prompt
+See https://github.com/Interpause/auto-sd-paint-ext/issues/41 for planned developments.
+See [CHANGELOG.md](https://github.com/Interpause/auto-sd-paint-ext/blob/main/CHANGELOG.md) for the full changelog.
 
-With `()`, a weight can be specified like this: `(text:1.4)`. If the weight is not specified, it is assumed to be 1.1. Specifying weight only works with `()` not with `[]`.
 
-If you want to use any of the literal `()[]` characters in the prompt, use the backslash to escape them: `anime_\(character\)`.
+## Dataset Tag Editor
+https://github.com/toshiaki1729/stable-diffusion-webui-dataset-tag-editor
 
-On 2022-09-29, a new implementation was added that supports escape characters and numerical weights. A downside of the new implementation is that the old one was not perfect and sometimes ate characters: "a (((farm))), daytime", for example, would become "a farm daytime" without the comma. This behavior is not shared by the new implementation which preserves all text correctly, and this means that your saved seeds may produce different pictures. For now, there is an option in settings to use the old implementation.
+[日本語 Readme](https://github.com/toshiaki1729/stable-diffusion-webui-dataset-tag-editor/blob/main/README-JP.md)
 
-NAI uses my implementation from before 2022-09-29, except they have 1.05 as the multiplier and use `{}` instead of `()`. So the conversion applies:
+This is an extension to edit captions in training dataset for [Stable Diffusion web UI by AUTOMATIC1111](https://github.com/AUTOMATIC1111/stable-diffusion-webui).
 
- - their `{word}` = our `(word:1.05)`
- - their `{{word}}` = our `(word:1.1025)`
- - their `[word]` = our `(word:0.952)` (0.952 = 1/1.05)
- - their `[[word]]` = our `(word:0.907)` (0.907 = 1/1.05/1.05)
+It works well with text captions in comma-separated style (such as the tags generated by DeepBooru interrogator).
 
+Caption in the filenames of images can be loaded, but edited captions can only be saved in the form of text files.
 
-# Loopback
-Selecting the loopback script in img2img allows you to automatically feed output image as input for the next batch. Equivalent to
-saving output image, and replacing the input image with it. Batch count setting controls how many iterations of
-this you get.
+![picture](https://github.com/toshiaki1729/stable-diffusion-webui-dataset-tag-editor/blob/main/ss01.png)
 
-Usually, when doing this, you would choose one of many images for the next iteration yourself, so the usefulness
-of this feature may be questionable, but I've managed to get some very nice outputs with it that I wasn't able
-to get otherwise.
 
-Example: (cherrypicked result)
+## Aesthetic Image Scorer
+https://github.com/tsngo/stable-diffusion-webui-aesthetic-image-scorer
 
-![](images/loopback.jpg)
+Extension for https://github.com/AUTOMATIC1111/stable-diffusion-webui
 
-Original image by Anonymous user from 4chan. Thank you, Anonymous user.
+Calculates aesthetic score for generated images using [CLIP+MLP Aesthetic Score Predictor](https://github.com/christophschuhmann/improved-aesthetic-predictor) based on [Chad Scorer](https://github.com/grexzen/SD-Chad/blob/main/chad_scorer.py)
 
-# X/Y/Z plot
-Creates multiple grids of images with varying parameters. X and Y are used as the rows and columns, while the Z grid is used as a batch dimension.
+See [Discussions](https://github.com/AUTOMATIC1111/stable-diffusion-webui/discussions/1831)
 
-![xyz-grid](https://user-images.githubusercontent.com/23466035/215288902-d8e13152-ba22-443f-9cf9-44108eba36fb.png)
+Saves score to windows tags with other options planned
 
-Select which parameters should be shared by rows, columns and batch by using X type, Y type and Z Type fields, and input those parameters separated by comma into X/Y/Z values fields. For integer, and floating point numbers, and ranges are supported. Examples:
+![picture](https://github.com/tsngo/stable-diffusion-webui-aesthetic-image-scorer/blob/main/tag_group_by.png)
 
-- Simple ranges:
-  - `1-5` = 1, 2, 3, 4, 5
-- Ranges with increment in bracket:
-  - `1-5 (+2)` = 1, 3, 5
-  - `10-5 (-3)` = 10, 7
-  - `1-3 (+0.5)` = 1, 1.5, 2, 2.5, 3
-- Ranges with the count in square brackets:
-  - `1-10 [5]` = 1, 3, 5, 7, 10
-  - `0.0-1.0 [6]` = 0.0, 0.2, 0.4, 0.6, 0.8, 1.0
 
-### Prompt S/R
-Prompt S/R is one of more difficult to understand modes of operation for X/Y Plot. S/R stands for search/replace, and that's what it does - you input a list of words or phrases, it takes the first from the list and treats it as keyword, and replaces all instances of that keyword with other entries from  the list.
+## Artists to study
+https://github.com/camenduru/stable-diffusion-webui-artists-to-study
 
-For example, with prompt `a man holding an apple, 8k clean`, and Prompt S/R `an apple, a watermelon, a gun` you will get three prompts:
+https://artiststostudy.pages.dev/ adapted to an extension for [web ui](https://github.com/AUTOMATIC1111/stable-diffusion-webui).
 
-- `a man holding an apple, 8k clean`
-- `a man holding a watermelon, 8k clean`
-- `a man holding a gun, 8k clean`
+To install it, clone the repo into the `extensions` directory and restart the web ui:
 
-The list uses the same syntax as a line in a CSV file, so if you want to include commas into your entries you have to put text in quotes and make sure there is no space between quotes and separating commas:
+`git clone https://github.com/camenduru/stable-diffusion-webui-artists-to-study`
 
-- `darkness, light, green, heat` - 4 items - `darkness`, `light`, `green`, `heat`
-- `darkness, "light, green", heat` - WRONG - 4 items - `darkness`, `"light`, `green"`, `heat`
-- `darkness,"light, green",heat` - RIGHT - 3 items - `darkness`, `light, green`, `heat`
+You can add the artist name to the clipboard by clicking on it. (thanks for the idea @gmaciocci)
 
-# Prompts from file or textbox
+![picture](https://user-images.githubusercontent.com/54370274/197829512-e7d30d44-2697-4ecd-b9a7-3665217918c7.jpg)
 
-With this script it is possible to create a list of jobs which will be executed sequentially.
 
-Example input:
+## Deforum
+https://github.com/deforum-art/deforum-for-automatic1111-webui
 
-```
---prompt "photo of sunset" 
---prompt "photo of sunset" --negative_prompt "orange, pink, red, sea, water, lake" --width 1024 --height 768 --sampler_name "DPM++ 2M Karras" --steps 10 --batch_size 2 --cfg_scale 3 --seed 9
---prompt "photo of winter mountains" --steps 7 --sampler_name "DDIM"
---prompt "photo of winter mountains" --width 1024
-```
 
-Example output:
+The official port of Deforum, an extensive script for 2D and 3D animations, supporting keyframable sequences, dynamic math parameters (even inside the prompts), dynamic masking, depth estimation and warping.
 
-![image](https://user-images.githubusercontent.com/32306715/216720287-c523b900-916b-4f39-985c-4107d4b5460d.png)
+![image](https://user-images.githubusercontent.com/98228077/217986819-67fd1e3c-b007-475c-b8c9-3bf28ee3aa67.png)
 
-Following parameters are supported:
 
-``` 
-    "sd_model", "outpath_samples", "outpath_grids", "prompt_for_display", "prompt", "negative_prompt", "styles", "seed", "subseed_strength", "subseed", 
-    "seed_resize_from_h", "seed_resize_from_w", "sampler_index", "sampler_name", "batch_size", "n_iter", "steps", "cfg_scale", "width", "height", 
-    "restore_faces", "tiling", "do_not_save_samples", "do_not_save_grid"
-```
+## Inspiration
+https://github.com/yfszzx/stable-diffusion-webui-inspiration
 
-# Resizing
-There are three options for resizing input images in img2img mode:
+Randomly display the pictures of the artist's or artistic genres typical style, more pictures of this artist or genre is displayed after selecting. So you don't have to worry about how hard it is to choose the right style of art when you create.
 
-- Just resize - simply resizes the source image to the target resolution, resulting in an incorrect aspect ratio
-- Crop and resize - resize source image preserving aspect ratio so that entirety of target resolution is occupied by it, and crop parts that stick out
-- Resize and fill - resize source image preserving aspect ratio so that it entirely fits target resolution, and fill empty space by rows/columns from the source image
+![68747470733a2f2f73362e6a70672e636d2f323032322f31302f32322f504a596f4e4c2e706e67](https://user-images.githubusercontent.com/20920490/197518700-3f753132-8799-4ad0-8cdf-bcdcbf7798aa.png)
 
-Example:
-![](images/resizing.jpg)
 
-# Sampling method selection
-Pick out of multiple sampling methods for txt2img:
+## Image Browser
+https://github.com/AlUlkesh/stable-diffusion-webui-images-browser
 
-![](images/sampling.jpg)
+Provides an interface to browse created images in the web browser, allows for sorting and filtering by EXIF data.
 
-# Seed resize
-This function allows you to generate images from known seeds at different resolutions. Normally, when you change resolution,
-the image changes entirely, even if you keep all other parameters including seed. With seed resizing you specify the resolution
-of the original image, and the model will very likely produce something looking very similar to it, even at a different resolution.
-In the example below, the leftmost picture is 512x512, and others are produced with exact same parameters but with larger vertical
-resolution.
+![image](https://user-images.githubusercontent.com/23466035/217083703-0845da05-3305-4f5a-af53-f3829de6a29d.png)
 
-| Info                      | Image                         |
-|---------------------------|-------------------------------|
-| Seed resize not enabled   | ![](images/seed-noresize.png) |
-| Seed resized from 512x512 | ![](images/seed-resize.png)   |
 
-Ancestral samplers are a little worse at this than the rest.
+## Smart Process
+https://github.com/d8ahazard/sd_smartprocess
 
-You can find this feature by clicking the "Extra" checkbox near the seed.
+Intelligent cropping, captioning, and image enhancement.
 
-# Variations
-A Variation strength slider and Variation seed field allow you to specify how much the existing picture should be altered to look
-like a different one. At maximum strength, you will get pictures with the Variation seed, at minimum - pictures with the original Seed (except
-for when using ancestral samplers).
+![image](https://user-images.githubusercontent.com/1633844/201435094-433d765c-56e8-4573-82d9-71af2b112159.png)
 
-![](images/seed-variations.jpg)
 
-You can find this feature by clicking the "Extra" checkbox near the seed.
+## Dreambooth
+https://github.com/d8ahazard/sd_dreambooth_extension
 
-# Styles
-Press the "Save prompt as style" button to write your current prompt to styles.csv, the file with a collection of styles. A dropbox to
-the right of the prompt will allow you to choose any style out of previously saved, and automatically append it to your input.
-To delete a style, manually delete it from styles.csv and restart the program.
+Dreambooth in the UI. Refer to the project readme for tuning and configuration requirements. Includes [LoRA](https://github.com/cloneofsimo/lora) (Low Rank Adaptation)
 
-if you use the special string `{prompt}` in your style, it will substitute anything currently in the prompt into that position, rather than appending the style to your prompt.
+Based on ShivamShiaro's repo.
 
-# Negative prompt
+![image](https://user-images.githubusercontent.com/1633844/201434706-2c2744ba-082e-427e-9f8d-af03de204583.png)
 
-Allows you to use another prompt of things the model should avoid when generating the picture. This works by using the
-negative prompt for unconditional conditioning in the sampling process instead of an empty string.
 
-Advanced explanation: [Negative prompt](Negative-prompt)
+## Dynamic Prompts
+https://github.com/adieyal/sd-dynamic-prompts
 
-| Original                      | Negative: purple                | Negative: tentacles                |
-|-------------------------------|---------------------------------|------------------------------------|
-| ![](images/negative-base.png) | ![](images/negative-purple.png) | ![](images/negative-tentacles.png) |
+A custom extension for [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) that implements an expressive template language for random or combinatorial prompt generation along with features to support deep wildcard directory structures.
 
-# CLIP interrogator
+More features and additions are shown in the [readme](https://github.com/adieyal/sd-dynamic-prompts).
 
-Originally by: https://github.com/pharmapsychotic/clip-interrogator
+![image](https://github.com/adieyal/sd-dynamic-prompts/raw/main/images/extension.png)
 
-CLIP interrogator allows you to retrieve the prompt from an image. The prompt won't allow you to reproduce this
-exact image (and sometimes it won't even be close), but it can be a good start.
+Using this extension, the prompt:
 
-![](images/CLIP-interrogate.png)
+`A {house|apartment|lodge|cottage} in {summer|winter|autumn|spring} by {2$$artist1|artist2|artist3}`
 
-The first time you run CLIP interrogator it will download a few gigabytes of models.
+Will any of the following prompts:
 
-CLIP interrogator has two parts: one is a BLIP model that creates a text description from the picture.
-Other is a CLIP model that will pick few lines relevant to the picture out of a list. By default, there
-is only one list - a list of artists (from `artists.csv`). You can add more lists by doing the following:
+- A house in summer by artist1, artist2
+- A lodge in autumn by artist3, artist1
+- A cottage in winter by artist2, artist3
+- ...
 
- - create `interrogate` directory in the same place as webui
- - put text files in it with a relevant description on each line
+This is especially useful if you are searching for interesting combinations of artists and styles.
 
-For example of what text files to use, see https://github.com/pharmapsychotic/clip-interrogator/tree/main/clip_interrogator/data.
-In fact, you can just take files from there and use them - just skip artists.txt because you already have a list of
-artists in `artists.csv` (or use that too, who's going to stop you). Each file adds one line of text to the final description.
-If you add ".top3." to filename, for example, `flavors.top3.txt`, the three most relevant lines from this file will be
-added to the prompt (other numbers also work).
+You can also pick a random string from a file. Assuming you have the file seasons.txt in WILDCARD_DIR (see below), then:
 
-There are settings relevant to this feature:
- - `Interrogate: keep models in VRAM` - do not unload Interrogate models from memory after using them. For users with a lot of VRAM.
- - `Interrogate: use artists from artists.csv` - adds artist from `artists.csv` when interrogating. Can be useful to disable when you have your list of artists in `interrogate` directory
- - `Interrogate: num_beams for BLIP` - parameter that affects how detailed descriptions from BLIP model are (the first part of generated prompt)
- - `Interrogate: minimum description length` - minimum length for BLIP model's text
- - `Interrogate: maximum descripton length` - maximum length for BLIP model's text
- - `Interrogate: maximum number of lines in text file` - interrogator will only consider this many first lines in a file. Set to 0, the default is 1500, which is about as much as a 4GB videocard can handle.
+`__seasons__ is coming`
 
-# Prompt editing
+Might generate the following:
 
-![xy_grid-0022-646033397](https://user-images.githubusercontent.com/20920490/190426933-9748708b-6db0-4cb0-8cb9-3285053916b8.jpg)
+- Winter is coming
+- Spring is coming
+- ...
 
-Prompt editing allows you to start sampling one picture, but in the middle swap to something else. The base syntax for this is:
+You can also use the same wildcard twice
 
-```
-[from:to:when]
-```
+`I love __seasons__ better than __seasons__`
 
-Where `from` and `to` are arbitrary texts, and `when` is a number that defines how late in the sampling cycle should the switch be made. The later it is, the less power the model has to draw the `to` text in place of `from` text. If `when` is a number between 0 and 1, it's a fraction of the number of steps after which to make the switch. If it's an integer greater than zero, it's just the step after which to make the switch.
+- I love Winter better than Summer
+- I love Spring better than Spring
 
-Nesting one prompt editing inside another does work.
+## Wildcards
+https://github.com/AUTOMATIC1111/stable-diffusion-webui-wildcards
 
-Additionally:
-- `[to:when]` - adds `to` to the prompt after a fixed number of steps (`when`)
-- `[from::when]` - removes `from` from the prompt after a fixed number of steps (`when`)
+Allows you to use `__name__` syntax in your prompt to get a random line from a file named `name.txt` in the wildcards directory.
 
-Example:
-`a [fantasy:cyberpunk:16] landscape`
+## Aesthetic Gradients
+https://github.com/AUTOMATIC1111/stable-diffusion-webui-aesthetic-gradients
 
-- At start, the model will be drawing `a fantasy landscape`.
-- After step 16, it will switch to drawing `a cyberpunk landscape`, continuing from where it stopped with fantasy.
+Create an embedding from one or few pictures and use it to apply their style to generated images.
 
-Here's a more complex example with multiple edits:
-`fantasy landscape with a [mountain:lake:0.25] and [an oak:a christmas tree:0.75][ in foreground::0.6][ in background:0.25] [shoddy:masterful:0.5]` (sampler has 100 steps)
-
-- at start, `fantasy landscape with a mountain and an oak in foreground shoddy`
-- after step 25, `fantasy landscape with a lake and an oak in foreground in background shoddy`
-- after step 50, `fantasy landscape with a lake and an oak in foreground in background masterful`
-- after step 60, `fantasy landscape with a lake and an oak in background masterful`
-- after step 75, `fantasy landscape with a lake and a christmas tree in background masterful`
-
-The picture at the top was made with the prompt:
-
-`Official portrait of a smiling world war ii general, [male:female:0.99], cheerful, happy, detailed face, 20th century, highly detailed, cinematic lighting, digital art painting by Greg Rutkowski's
-
-And the number 0.99 is replaced with whatever you see in column labels on the image.
-
-The last column in the picture is [male:female:0.0], which essentially means that you are asking the model to draw a female from the start, without starting with a male general, and that is why it looks so different from others.
-
-## Alternating Words
-
-Convenient Syntax for swapping every other step.
-
-    [cow|horse] in a field
-
-On step 1, prompt is "cow in a field." Step 2 is "horse in a field." Step 3 is "cow in a field" and so on.
-
-![Alternating Words](https://user-images.githubusercontent.com/39339941/197556926-49ceb72b-daf3-4208-86f3-c2e7e9cd775a.gif)
-
-
-
-
-See more advanced example below. On step 8, the chain loops back from "man" to "cow."
-
-    [cow|cow|horse|man|siberian tiger|ox|man] in a field
-
-Prompt editing was first implemented by Doggettx in [this myspace.com post](https://www.reddit.com/r/StableDiffusion/comments/xas2os/simple_prompt2prompt_implementation_with_prompt/).
-
-# Hires. fix
-A convenience option to partially render your image at a lower resolution, upscale it, and then add details at a high resolution. By default, txt2img  makes horrible images at very high resolutions, and this makes it possible to avoid using the small picture's composition. Enabled by checking the "Hires. fix" checkbox on the txt2img page.
-
-| Without                      | With                |
-|-------------------------------|---------------------------------|
-| ![00262-836728130](https://user-images.githubusercontent.com/20920490/191177752-ad983e62-8e1c-4197-8f3b-3165a6a6c31d.png) | ![00261-836728130](https://user-images.githubusercontent.com/20920490/191177785-395a951e-0d2e-4db7-9645-4c5af9321772.png) |
-| ![00345-950170121](https://user-images.githubusercontent.com/20920490/191178018-25dcd98d-6c45-4c31-ab7a-3de6c51c52e3.png) | ![00341-950170121](https://user-images.githubusercontent.com/20920490/191178048-3eba3db4-e5be-4617-9bfe-2cb36cebaafc.png) |
-
-Small picture is rendered at whatever resolution you set using width/height sliders.
-Large picture's dimensions are controlled by three sliders: "Scale by" multiplier (Hires upscale), "Resize width to" and/or "Resize height to" (Hires resize).
-
-* If "Resize width to" and "Resize height to" are 0, "Scale by" is used.
-* If "Resize width to" is 0, "Resize height to" is calculated from width and height.
-* If "Resize height to" is 0, "Resize width to" is calculated from width and height.
-* If both "Resize width to" and "Resize height to" are non-zero, image is upscaled to be at least those dimensions, and some parts are cropped.
-
-## Upscalers
-
-A dropdown allows you to to select the kind of upscaler to use for resizing the image. In addition to all upscalers you have available on extras tab, there is an option to upscale a latent space image, which is what stable diffusion works with internally - for a 3x512x512 RGB image, its latent space representation would be 4x64x64. To see what each latent space upscaler does, you can set Denoising strength to 0 and Hires steps to 1 - you'll get a very good approximation of that stable diffusion would be working with on upscaled image.
-
-Below are examples of how different latent upscale modes look. 
-
-| Original                     |
-|------------------------------|
-| ![00084-2395363541](https://user-images.githubusercontent.com/20920490/210657893-0660c637-9f26-405e-83c9-3030e45fd5b0.png) | 
-
-| Latent, Latent (antialiased)                     | Latent (bicubic), Latent (bicubic, antialiased) | Latent (nearest)            |
-|------------------------------|------------------------------|------------------------------|
-| ![00071-2395363541](https://user-images.githubusercontent.com/20920490/210658048-d90ae87d-4534-4ca4-878b-9aaa4f43f901.png) | ![00073-2395363541](https://user-images.githubusercontent.com/20920490/210658501-c6a64c58-9343-470a-9f0b-6ae76c806725.png) | ![00077-2395363541](https://user-images.githubusercontent.com/20920490/210658607-ac5b5f30-af6a-4158-b968-9d1fdd6faf50.png) |
-
-Antialiased variations were PRd in by a contributor and seem to be the same as non-antialiased.
-
-# Composable Diffusion
-
-A method to allow the combination of multiple prompts.
-combine prompts using an uppercase AND
-
-    a cat AND a dog
-
-Supports weights for prompts: `a cat :1.2 AND a dog AND a penguin :2.2`
-The default weight value is 1.
-It can be quite useful for combining multiple embeddings to your result: `creature_embedding in the woods:0.7 AND arcane_embedding:0.5 AND glitch_embedding:0.2` 
-
-Using a value lower than 0.1 will barely have an effect. `a cat AND a dog:0.03` will produce basically the same output as `a cat`
-
-This could be handy for generating fine-tuned recursive variations, by continuing to append more prompts to your total. `creature_embedding on log AND frog:0.13 AND yellow eyes:0.08`
-
-
-# Interrupt
-
-Press the Interrupt button to stop current processing.
-
-# 4GB videocard support
-Optimizations for GPUs with low VRAM. This should make it possible to generate 512x512 images on videocards with 4GB memory.
-
-`--lowvram` is a reimplementation of an optimization idea by [basujindal](https://github.com/basujindal/stable-diffusion).
-Model is separated into modules, and only one module is kept in GPU memory; when another module needs to run, the previous
-is removed from GPU memory. The nature of this optimization makes the processing run slower -- about 10 times slower
-compared to normal operation on my RTX 3090.
-
-`--medvram` is another optimization that should reduce VRAM usage significantly by not processing conditional and
-unconditional denoising in the same batch.
-
-This implementation of optimization does not require any modification to the original Stable Diffusion code.
-
-# Face restoration
-Lets you improve faces in pictures using either GFPGAN or CodeFormer. There is a checkbox in every tab to use face restoration,
-and also a separate tab that just allows you to use face restoration on any picture, with a slider that controls how visible
-the effect is. You can choose between the two methods in settings.
-
-| Original                | GFPGAN                         | CodeFormer                         |
-|-------------------------|--------------------------------|------------------------------------|
-| ![](images/facefix.png) | ![](images/facefix-gfpgan.png) | ![](images/facefix-codeformer.png) |
-
-# Checkpoint Merger
-Guide generously donated by an anonymous benefactor.
-
-![1674918832052087](https://user-images.githubusercontent.com/20920490/215274766-7d78df50-bb01-4e7b-84b6-04fed94b92ef.png)
-
-Full guide with other info is here: https://imgur.com/a/VjFi5uM
-
-# Saving
-Click the Save button under the output section, and generated images will be saved to a directory specified in settings;
-generation parameters will be appended to a csv file in the same directory.
-
-# Loading
-Gradio's loading graphic has a very negative effect on the processing speed of the neural network.
-My RTX 3090 makes images about 10% faster when the tab with gradio is not active. By default, the UI
-now hides loading progress animation and replaces it with static "Loading..." text, which achieves
-the same effect. Use the `--no-progressbar-hiding` commandline option to revert this and show loading animations.
-
-# Prompt validation
-Stable Diffusion has a limit for input text length. If your prompt is too long, you will get a
-warning in the text output field, showing which parts of your text were truncated and ignored by the model.
-
-# Png info
-Adds information about generation parameters to PNG as a text chunk. You
-can view this information later using any software that supports viewing
-PNG chunk info, for example: https://www.nayuki.io/page/png-file-chunk-inspector
-
-# Settings
-A tab with settings, allows you to use UI to edit more than half of parameters that previously
-were commandline. Settings are saved to config.js file. Settings that remain as commandline
-options are ones that are required at startup.
-
-# Filenames format
-The `Images filename pattern` field in the Settings tab allows customization of generated txt2img and img2img images filenames. This pattern defines the generation parameters you want to include in filenames and their order. The supported tags are:
-
-`[steps], [cfg], [prompt], [prompt_no_styles], [prompt_spaces], [width], [height], [styles], [sampler], [seed], [model_hash], [prompt_words], [date], [datetime], [job_timestamp].`
-
-This list will evolve though, with new additions. You can get an up-to-date list of supported tags by hovering your mouse over the "Images filename pattern" label in the UI.
-
-Example of a pattern: `[seed]-[steps]-[cfg]-[sampler]-[prompt_spaces]`
-
-Note about "prompt" tags: `[prompt]` will add underscores between the prompt words, while `[prompt_spaces]` will keep the prompt intact (easier to copy/paste into the UI again). `[prompt_words]` is a simplified and cleaned-up version of your prompt, already used to generate subdirectories names, with only the words of your prompt (no punctuation).
-
-If you leave this field empty, the default pattern will be applied (`[seed]-[prompt_spaces]`).
-
-Please note that the tags are actually replaced inside the pattern. It means that you can also add non-tags words to this pattern, to make filenames even more explicit. For example: `s=[seed],p=[prompt_spaces]`
-
-# User scripts
-If the program is launched with `--allow-code` option, an extra text input field for script code
-is available at the bottom of the page, under Scripts -> Custom code. It allows you to input python
-code that will do the work with the image.
-
-In code, access parameters from web UI using the `p` variable, and provide outputs for web UI
-using the `display(images, seed, info)` function. All globals from the script are also accessible.
-
-A simple script that would just process the image and output it normally:
-
-```python
-import modules.processing
-
-processed = modules.processing.process_images(p)
-
-print("Seed was: " + str(processed.seed))
-
-display(processed.images, processed.seed, processed.info)
-```
-
-# UI config
-You can change parameters for UI elements in `ui-config.json`, it is created automatically when the program first starts. Some options:
-
- - radio groups: default selection
- - sliders: default value, min, max, step
- - checkboxes: checked state
- - text and number inputs: default values
-
-Checkboxes that would usually expand a hidden section will not initially do so when set as UI config entries.
-
-# ESRGAN
-It's possible to use ESRGAN models on the Extras tab, as well as in SD upscale.
-
-To use ESRGAN models, put them into ESRGAN directory in the same location as webui.py.
-A file will be loaded as a model if it has .pth extension. Grab models from the [Model Database](https://upscale.wiki/wiki/Model_Database).
-
-Not all models from the database are supported. All 2x models are most likely not supported.
-
-# img2img alternative test
-Deconstructs an input image using a reverse of the Euler diffuser to create the noise pattern used to construct the input prompt.
-
-As an example, you can use this image. Select the img2img alternative test from the *scripts* section.
-
-![alt_src](https://user-images.githubusercontent.com/1633844/191771623-6293ec7b-c1c0-425c-9fe9-9d03313761fb.png)
-
-Adjust your settings for the reconstruction process:
-- Use a brief description of the scene: "A smiling woman with brown hair." Describing features you want to change helps. Set this as your starting prompt, and 'Original Input Prompt' in the script settings.
-- You *MUST* use the Euler sampling method, as this script is built on it.
-- Sampling steps: 50-60. This MUCH match the decode steps value in the script, or you'll have a bad time. Use 50 for this demo.
-- CFG scale: 2 or lower. For this demo, use 1.8. (Hint, you can edit ui-config.json to change "img2img/CFG Scale/step" to .1 instead of .5.
-- Denoising strength - this *does* matter, contrary to what the old docs said. Set it to 1.
-- Width/Height - Use the width/height of the input image.
-- Seed...you can ignore this. The reverse Euler is generating the noise for the image now.
-- Decode cfg scale - Somewhere lower than 1 is the sweet spot. For the demo, use 1.
-- Decode steps - as mentioned above, this should match your sampling steps. 50 for the demo, consider increasing to 60 for more detailed images.
-
-Once all of the above are dialed in, you should be able to hit "Generate" and get back a result that is a *very* close approximation to the original.
-
-After validating that the script is re-generating the source photo with a good degree of accuracy, you can try to change the details of the prompt. Larger variations of the original will likely result in an image with an entirely different composition than the source.
-
-Example outputs using the above settings and prompts below (Red hair/pony not pictured)
-
-![demo](https://user-images.githubusercontent.com/1633844/191776138-c77bf232-1981-47c9-a4d3-ae155631f5c8.png)
-
-"A smiling woman with blue hair." Works.
-"A frowning woman with brown hair." Works.
-"A frowning woman with red hair." Works.
-"A frowning woman with red hair riding a horse." Seems to replace the woman entirely, and now we have a ginger pony.
-
-# user.css
-Create a file named `user.css` near `webui.py` and put custom CSS code into it. For example, this makes the gallery taller:
-
-```css
-#txt2img_gallery, #img2img_gallery{
-    min-height: 768px;
-}
-```
-A useful tip is you can append `/?__theme=dark` to your webui url to enable a built in *dark theme*
-<br>e.g. (`http://127.0.0.1:7860/?__theme=dark`)
-
-Alternatively, you can add the `--theme=dark` to the `set COMMANDLINE_ARGS=` in `webui-user.bat`<br>
-e.g. `set COMMANDLINE_ARGS=--theme=dark`
-
-
-![chrome_O1kvfKs1es](https://user-images.githubusercontent.com/39339941/197560013-51e535d6-7cef-4946-ab6b-747e1c76b007.png)
-
-# notification.mp3
-If an audio file named `notification.mp3` is present in webui's root folder, it will be played when the generation process completes.
-
-As a source of inspiration:
-* https://pixabay.com/sound-effects/search/ding/?duration=0-30
-* https://pixabay.com/sound-effects/search/notification/?duration=0-30
-
-# Tweaks
-
-## Clip Skip
-This is a slider in settings, and it controls how early the processing of prompt by CLIP network should be stopped.
-
-A more detailed explanation:
-
-CLIP is a very advanced neural network that transforms your prompt text into a numerical representation. Neural networks work very well with this numerical representation and that's why devs of SD chose CLIP as one of 3 models involved in stable diffusion's method of producing images. As CLIP is a neural network, it means that it has a lot of layers. Your prompt is digitized in a simple way, and then fed through layers. You get numerical representation of the prompt after the 1st layer, you feed that into the second layer, you feed the result of that into third, etc, until you get to the last layer, and that's the output of CLIP that is used in stable diffusion. This is the slider value of 1. But you can stop early, and use the output of the next to last layer - that's slider value of 2. The earlier you stop, the less layers of neural network have worked on the prompt.
-
-Some models were trained with this kind of tweak, so setting this value helps produce better results on those models.
+![firefox_FgKg9dx9eF](https://user-images.githubusercontent.com/20920490/197466300-6b042bcf-5cba-4600-97d7-ad2652875706.png)
