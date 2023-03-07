@@ -19,10 +19,34 @@ As extensions allow the user to install and run arbitrary code, this can be used
 # Extensions
 
 
+
+## Bilingual Localization
+https://github.com/journey-ad/sd-webui-bilingual-localization
+
+Bilingual translation, no need to worry about how to find the original button. Compatible with language pack extensions, no need to re-import. 
+
+![image](https://user-images.githubusercontent.com/98228077/223564624-61594e71-d1dd-4f32-9293-9697b07a7735.png)
+
+## Prompt Translator
+https://github.com/butaixianran/Stable-Diffusion-Webui-Prompt-Translator
+
+A integrated translator for translating prompts to English using Deepl or Baidu.
+
+![image](https://user-images.githubusercontent.com/98228077/223565541-43f618ea-e009-41b5-880c-7360a9ebec5f.png)
+
+## Mine Diffusion
+https://github.com/fropych/mine-diffusion
+
+This extension converts images into blocks and creates schematics for easy importing into Minecraft using the Litematica mod.
+
+<details><summary>Example: (Click to expand:)</summary>
+![](https://github.com/fropych/mine-diffusion/blob/master/README_images/demo.gif)
+</details>
+
 ## anti-burn
 https://github.com/klimaleksus/stable-diffusion-webui-anti-burn
 
-Smoothing generated images by skipping a few very last steps and averaging together some images before them
+Smoothing generated images by skipping a few very last steps and averaging together some images before them.
 
 ![image](https://user-images.githubusercontent.com/98228077/223562829-1abe8eed-dca5-4891-88e2-6714966e02bc.png)
 
@@ -53,7 +77,10 @@ https://github.com/ljleb/prompt-fusion-extension
 
 Adds prompt-travel and shift-attention-like interpolations (see exts), but during/within the sampling steps. Always-on + works w/ existing prompt-editing syntax. Various interpolation modes. See their wiki for more info.
 
-https://user-images.githubusercontent.com/32277961/214725976-b72bafc6-0c5d-4491-9c95-b73da41da082.gif
+
+<details><summary>Example: (Click to expand:)</summary>
+![](https://user-images.githubusercontent.com/32277961/214725976-b72bafc6-0c5d-4491-9c95-b73da41da082.gif)
+</details>
 
 ## Custom Diffusion
 https://github.com/guaneec/custom-diffusion-webui
@@ -71,7 +98,7 @@ Using pre-trained models, produce pixel art out of images in the extras tab.
 ## Instruct-pix2pix
 https://github.com/Klace/stable-diffusion-webui-instruct-pix2pix
 
-Adds a tab for doing img2img editing with the instruct-pix2pix model.
+Adds a tab for doing img2img editing with the instruct-pix2pix model. The author added the feature to webui, so this doesn't need to be used.
 
 ## System Info
 https://github.com/vladmandic/sd-extension-system-info
