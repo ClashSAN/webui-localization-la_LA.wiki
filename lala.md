@@ -18,6 +18,12 @@ As extensions allow the user to install and run arbitrary code, this can be used
 
 # Extensions
 
+## Kitchen Theme
+https://github.com/canisminor1990/sd-web-ui-kitchen-theme
+
+A custom theme for webui.
+
+![image](https://user-images.githubusercontent.com/98228077/223572989-e51eb877-74f4-41ec-8204-233221f2e981.png)
 
 
 ## Bilingual Localization
@@ -27,12 +33,52 @@ Bilingual translation, no need to worry about how to find the original button. C
 
 ![image](https://user-images.githubusercontent.com/98228077/223564624-61594e71-d1dd-4f32-9293-9697b07a7735.png)
 
+## Composable Lora
+https://github.com/opparco/stable-diffusion-webui-composable-lora
+
+Enables using AND keyword(composable diffusion) to limit LoRAs to subprompts. Useful when paired with Latent Couple extension.
+
+## Clip Interrogator
+https://github.com/pharmapsychotic/clip-interrogator-ext
+
+Clip Interrogator by pharmapsychotic ported to an extension. Features a variety of clip models and interrogate settings.
+
+![image](https://user-images.githubusercontent.com/98228077/223572478-093030bf-e25e-42c0-b621-597515deaf69.png)
+
+## Latent-Couple
+https://github.com/opparco/stable-diffusion-webui-two-shot
+
+An extension of the built-in Composable Diffusion, allows you to determine the region of the latent space that reflects your subprompts.
+
+![image](https://user-images.githubusercontent.com/98228077/223571685-95a300f9-b768-4bca-96d4-684aadae9863.png)
+
+
+## OpenPose Editor
+https://github.com/fkunn1326/openpose-editor
+
+This can add multiple pose characters, detect pose from image, save to PNG, and send to controlnet extension.
+
+![image](https://user-images.githubusercontent.com/98228077/223571127-6c107bd8-7ca4-4774-bdb8-41930863fdcc.png)
+
+
+## SuperMerger
+https://github.com/hako-mikan/sd-webui-supermerger
+
+Merge and run without saving to drive. Sequential XY merge generations; extract and merge loras, bind loras to ckpt, merge block weights, and more.
+
+![image](https://user-images.githubusercontent.com/98228077/223570729-d25ca5c4-a434-42fd-b85d-7e16a7af1fc8.png)
+
 ## Prompt Translator
 https://github.com/butaixianran/Stable-Diffusion-Webui-Prompt-Translator
 
 A integrated translator for translating prompts to English using Deepl or Baidu.
 
 ![image](https://user-images.githubusercontent.com/98228077/223565541-43f618ea-e009-41b5-880c-7360a9ebec5f.png)
+
+## Video Loopback
+https://github.com/fishslot/video_loopback_for_webui
+
+https://user-images.githubusercontent.com/122792358/218375476-a4116c74-5a9a-41e2-970a-c3cc09f796ae.mp4
 
 ## Mine Diffusion
 https://github.com/fropych/mine-diffusion
@@ -59,12 +105,15 @@ Merging Textual Inversion embeddings at runtime from string literals.
 
 ![image](https://user-images.githubusercontent.com/98228077/223562706-af7cc1e6-7b6c-4069-a89f-8087a2dba4da.png)
 
-## Catppuccin themes
-https://github.com/catppuccin/stable-diffusion-webui
+## gif2gif
 
-Catppuccin is a community-driven pastel theme that aims to be the middle ground between low and high contrast themes. Adds set of themes which are in compliance with catppucin guidebook.
+The purpose of this script is to accept an animated gif as input, process frames as img2img typically would, and recombine them back into an animated gif. Intended to provide a fun, fast, gif-to-gif workflow that supports new models and methods such as Controlnet and InstructPix2Pix. Drop in a gif and go. Referenced code from prompts_from_file.
 
-![image](https://user-images.githubusercontent.com/98228077/223562461-13ec3132-4734-4787-a161-b2c408646835.png)
+<details><summary>Example: (Click to expand:)</summary>
+
+![](https://user-images.githubusercontent.com/93007558/216803715-81dfc9e6-8c9a-47d5-9879-27acfac34eb8.gif)
+
+</details>
 
 ## cafe-aesthetic
 https://github.com/p1atdev/stable-diffusion-webui-cafe-aesthetic
@@ -74,22 +123,36 @@ Pre-trained model, determines if aesthetic/non-aesthetic, does 5 different style
 ![image](https://user-images.githubusercontent.com/98228077/223562229-cba2db0a-3368-4f13-9456-ebe2053c01a3.png)
 
 
+## Catppuccin themes
+https://github.com/catppuccin/stable-diffusion-webui
+
+Catppuccin is a community-driven pastel theme that aims to be the middle ground between low and high contrast themes. Adds set of themes which are in compliance with catppucin guidebook.
+
+![image](https://user-images.githubusercontent.com/98228077/223562461-13ec3132-4734-4787-a161-b2c408646835.png)
+
+
+## Dynamic Thresholding
+Dynamic Thresholding Adds customizable dynamic thresholding to allow high CFG Scale values without the burning / 'pop art' effect.
+
+Adds customizable dynamic thresholding to allow high CFG Scale values without the burning / 'pop art' effect.
+
+
+## Custom Diffusion
+https://github.com/guaneec/custom-diffusion-webui
+
+Custom Diffusion is, in short, finetuning-lite with TI, instead of tuning the whole model. Similar speed and memory requirements to TI and supposedly gives better results in less steps.
+
+
 ## Fusion
 https://github.com/ljleb/prompt-fusion-extension
 
 Adds prompt-travel and shift-attention-like interpolations (see exts), but during/within the sampling steps. Always-on + works w/ existing prompt-editing syntax. Various interpolation modes. See their wiki for more info.
-
 
 <details><summary>Example: (Click to expand:)</summary>
 
 ![](https://user-images.githubusercontent.com/32277961/214725976-b72bafc6-0c5d-4491-9c95-b73da41da082.gif)
 
 </details>
-
-## Custom Diffusion
-https://github.com/guaneec/custom-diffusion-webui
-
-Custom Diffusion is, in short, finetuning-lite with TI, instead of tuning the whole model. Similar speed and memory requirements to TI and supposedly gives better results in less steps.
 
 ## Pixelization
 https://github.com/AUTOMATIC1111/stable-diffusion-webui-pixelization
