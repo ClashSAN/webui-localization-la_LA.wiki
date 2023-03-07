@@ -18,8 +18,6 @@ As extensions allow the user to install and run arbitrary code, this can be used
 
 # Extensions
 
-- From the Extensions Tab in webui, users can click the extension **name** from the index to go view the extension on github. 
-
 
 ## anti-burn
 https://github.com/klimaleksus/stable-diffusion-webui-anti-burn
