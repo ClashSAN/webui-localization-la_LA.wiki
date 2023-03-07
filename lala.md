@@ -16,13 +16,9 @@ For developing extensions, see [Developing extensions](https://github.com/AUTOMA
 
 As extensions allow the user to install and run arbitrary code, this can be used maliciously, and is disabled by default when running with options that allow remote users to connect to the server (`--share` or `--listen`) - you'll still have the UI, but trying to install anything will result in error. If you want to use those options and still be able to install extensions, use `--enable-insecure-extension-access` command line flag.
 
-# Info
+# Extensions
 
-Users can click the extension **name** from the index to go view the extension on github. <sup>(The page should hopefully be more comprehensive than this page.)</sup> \
-Sort by internal order to see related categories, and see tooltips for categories. 
-
-
-![image](https://user-images.githubusercontent.com/98228077/222873817-24e4e77b-d503-48d7-9303-c71ce7fb9d5c.png)
+- From the Extensions Tab in webui, users can click the extension **name** from the index to go view the extension on github. 
 
 
 ## anti-burn
@@ -30,25 +26,36 @@ https://github.com/klimaleksus/stable-diffusion-webui-anti-burn
 
 Smoothing generated images by skipping a few very last steps and averaging together some images before them
 
+![image](https://user-images.githubusercontent.com/98228077/223562829-1abe8eed-dca5-4891-88e2-6714966e02bc.png)
+
 ## Embedding Merge
 https://github.com/klimaleksus/stable-diffusion-webui-embedding-merge
 
 Merging Textual Inversion embeddings at runtime from string literals.
+
+![image](https://user-images.githubusercontent.com/98228077/223562706-af7cc1e6-7b6c-4069-a89f-8087a2dba4da.png)
 
 ## Catppuccin themes
 https://github.com/catppuccin/stable-diffusion-webui
 
 Catppuccin is a community-driven pastel theme that aims to be the middle ground between low and high contrast themes. Adds set of themes which are in compliance with catppucin guidebook.
 
+![image](https://user-images.githubusercontent.com/98228077/223562461-13ec3132-4734-4787-a161-b2c408646835.png)
+
 ## cafe-aesthetic
 https://github.com/p1atdev/stable-diffusion-webui-cafe-aesthetic
 
 Pre-trained model, determines if aesthetic/non-aesthetic, does 5 different style recognition modes, and Waifu confirmation. Also has a tab with Batch processing.
 
+![image](https://user-images.githubusercontent.com/98228077/223562229-cba2db0a-3368-4f13-9456-ebe2053c01a3.png)
+
+
 ## Fusion
 https://github.com/ljleb/prompt-fusion-extension
 
 Adds prompt-travel and shift-attention-like interpolations (see exts), but during/within the sampling steps. Always-on + works w/ existing prompt-editing syntax. Various interpolation modes. See their wiki for more info.
+
+https://user-images.githubusercontent.com/32277961/214725976-b72bafc6-0c5d-4491-9c95-b73da41da082.gif
 
 ## Custom Diffusion
 https://github.com/guaneec/custom-diffusion-webui
@@ -59,6 +66,9 @@ Custom Diffusion is, in short, finetuning-lite with TI, instead of tuning the wh
 https://github.com/AUTOMATIC1111/stable-diffusion-webui-pixelization
 
 Using pre-trained models, produce pixel art out of images in the extras tab.
+
+![image](https://user-images.githubusercontent.com/98228077/223563687-cb0eb3fe-0fce-4822-8170-20b719f394fa.png)
+
 			
 ## Instruct-pix2pix
 https://github.com/Klace/stable-diffusion-webui-instruct-pix2pix
@@ -127,17 +137,23 @@ https://github.com/AUTOMATIC1111/stable-diffusion-webui-promptgen
 
 Use transformers models to generate prompts.
 
+![image](https://user-images.githubusercontent.com/98228077/223561862-27815193-acfd-47cb-ae67-fcc435b2c875.png)
+
 
 ## haku-img
 https://github.com/KohakuBlueleaf/a1111-sd-webui-haku-img
 
 Image utils extension. Allows blending, layering, hue and color adjustments, blurring and sketch effects, and basic pixelization.
 
+![image](https://user-images.githubusercontent.com/98228077/223561769-294ee4fa-f857-4dc9-afbf-dfe953e8c6ad.png)
+
 
 ## Merge Block Weighted
 https://github.com/bbc-mc/sdweb-merge-block-weighted-gui
 
 Merge models with separate rate for each 25 U-Net block (input, middle, output).
+
+![image](https://user-images.githubusercontent.com/98228077/223561099-c9cb6fab-c3c6-42fb-92fd-6811474d073c.png)
 
 
 ## Stable Horde Worker
@@ -183,7 +199,7 @@ An unofficial [Stable Horde](https://stablehorde.net/) worker bridge as a [Stabl
 ### Stable Horde Client
 https://github.com/natanjunges/stable-diffusion-webui-stable-horde
 
-Generate pictures using other user's PC. You should be able to recieve images from the stable horde with anonymous `0000000000` api key, however it is recommended to get your own - https://stablehorde.net/register
+Generate pictures using other user's PC. You should be able to receive images from the stable horde with anonymous `0000000000` api key, however it is recommended to get your own - https://stablehorde.net/register
 
 Note: Retrieving Images may take 2 minutes or more, especially if you have no kudos.
 
@@ -207,6 +223,9 @@ Extension that provides additional training features for hypernetwork training, 
 ## Ultimate SD Upscaler
 https://github.com/Coyote-A/ultimate-upscale-for-automatic1111
 
+![image](https://user-images.githubusercontent.com/98228077/223559884-5498d495-c5f3-4068-8711-f9f31fb2d435.png)
+
+
 More advanced options for SD Upscale, less artifacts than original using higher denoise ratio (0.3-0.5).
 
 
@@ -218,7 +237,8 @@ Model convert extension, supports convert fp16/bf16 no-ema/ema-only safetensors.
 ## Kohya-ss Additional Networks
 https://github.com/kohya-ss/sd-webui-additional-networks
 
-Allows the Web UI to use networks (LoRA) trained by their scripts to generate images.
+Allows the Web UI to use networks (LoRA) trained by their scripts to generate images. Edit safetensors prompt and additional metadata, and use 2.X LoRAs.
+![image](https://user-images.githubusercontent.com/98228077/223559083-9a5dc069-f73e-48d2-a22c-4db7b983ea40.png)
 
 
 ## Add image number to grid
