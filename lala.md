@@ -40,7 +40,9 @@ https://github.com/fropych/mine-diffusion
 This extension converts images into blocks and creates schematics for easy importing into Minecraft using the Litematica mod.
 
 <details><summary>Example: (Click to expand:)</summary>
+
 ![](https://github.com/fropych/mine-diffusion/blob/master/README_images/demo.gif)
+
 </details>
 
 ## anti-burn
@@ -79,7 +81,9 @@ Adds prompt-travel and shift-attention-like interpolations (see exts), but durin
 
 
 <details><summary>Example: (Click to expand:)</summary>
+
 ![](https://user-images.githubusercontent.com/32277961/214725976-b72bafc6-0c5d-4491-9c95-b73da41da082.gif)
+
 </details>
 
 ## Custom Diffusion
